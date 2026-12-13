@@ -14,13 +14,14 @@
 	<atom:link href="http://andbrowser.com/feed/" rel="self" type="application/rss+xml" />
 	<link>http://andbrowser.com</link>
 	<description>苦しいときは伸びてるとき、楽なときは伸びていないとき</description>
-	<lastBuildDate>Sat, 06 Jan 2018 14:12:26 +0000</lastBuildDate>
+	<lastBuildDate>Sun, 13 Dec 2026 10:25:00 +0900</lastBuildDate>
 	<generator>http://wordpress.org/?v=2.9.2</generator>
 	<language>en</language>
 	<sy:updatePeriod>hourly</sy:updatePeriod>
 	<sy:updateFrequency>1</sy:updateFrequency>
 	<xhtml:link rel="alternate" media="handheld" type="text/html" href="http://andbrowser.com/feed/" />
-		<item>
+		<item><title>閉じたActivityが残るのはなぜ？ Android StudioとLeakCanaryで追うメモリリーク</title><link>https://andbrowser.com/development/2026/12/13/android-memory-leak/</link><guid>https://andbrowser.com/development/2026/12/13/android-memory-leak/</guid><pubDate>Sun, 13 Dec 2026 10:25:00 +0900</pubDate><description>詳細画面を開いて戻る。何度か繰り返すとメモリ使用量が増える。こんなとき、グラフが元の高さまで下がるのを待つより、さっき閉じた詳細画面を誰が持っているのか調べる方が、修正箇所に早くたどり着けます。</description></item>
+	<item>
 		<title>家族目線(HVC-C2W)SDKのAndroid版サンプルアプリ利用方法</title>
 		<link>http://andbrowser.com/development/3583/hvc-c2wsdk/</link>
 		<comments>http://andbrowser.com/development/3583/hvc-c2wsdk/#comments</comments>

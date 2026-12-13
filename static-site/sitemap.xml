@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="http://andbrowser.com/wp-content/plugins/google-sitemap-generator/sitemap.xsl"?><!-- generator="wordpress/2.9.2" -->
 <!-- sitemap-generator-url="http://www.arnebrachhold.de" sitemap-generator-version="3.4" -->
 <!-- generated-on="2018年1月6日 14:13" -->
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">	<url>
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">	<url><loc>https://andbrowser.com/development/2026/12/13/android-memory-leak/</loc><lastmod>2026-12-13</lastmod></url>
+	<url>
 		<loc>http://andbrowser.com/</loc>
-		<lastmod>2018-01-06T14:12:26+00:00</lastmod>
+		<lastmod>2026-12-13</lastmod>
 		<changefreq>daily</changefreq>
 		<priority>1.0</priority>
 	</url>

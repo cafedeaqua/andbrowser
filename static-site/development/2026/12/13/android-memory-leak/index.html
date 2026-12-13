@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>閉じたActivityが残るのはなぜ？ Android StudioとLeakCanaryで追うメモリリーク | Bescottee</title>
+<meta name="description" content="詳細画面を開いて戻る。何度か繰り返すとメモリ使用量が増える。こんなとき、グラフが元の高さまで下がるのを待つより、さっき閉じた詳細画面を誰が持っているのか調べる方が、修正箇所に早くたどり着けます。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "閉じたActivityが残るのはなぜ？ Android StudioとLeakCanaryで追うメモリリーク", "dateCreated": "2026-12-13", "datePublished": "2026-12-13", "inLanguage": "ja"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 3em;max-width:940px;color:#203142;font:17px/1.95 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid #cbdcd9;color:#526774;font-size:.88rem}
+header a{font:bold 1.5rem system-ui;color:#163849;text-decoration:none}main{max-width:740px;margin:auto}
+h1,h2{line-height:1.5;text-wrap:pretty}h1{font-size:clamp(1.65rem,4vw,2.35rem);margin:10px 0 24px}h2{font-size:1.35rem;margin:2em 0 .8em;border-left:5px solid #08786b;padding-left:.65em}
+.by{margin:32px 0 0;color:#09695e;font-size:.92rem}.lead{background:#edf7f4;padding:1.2em;border-radius:8px}
+a{color:#00675e;text-underline-offset:3px}pre,.scroll{overflow:auto}pre{background:#142f40;color:#f6fbff;padding:1em;border-radius:8px;line-height:1.6}code{font-size:.92em}li{margin:.7em 0}ol,ul{padding-left:1.5em}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.55em;text-align:right;border-bottom:1px solid #cbdcd9}thead,tbody tr:nth-child(even){background:#edf7f4}caption{text-align:left;font-weight:bold}footer{border-top:1px solid #cbdcd9;border-bottom:0;margin-top:3em}
+</style><link rel="canonical" href="https://andbrowser.com/development/2026/12/13/android-memory-leak/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3990916905813395"
+     crossorigin="anonymous"></script>
+</head>
+<body><header><a href="https://andbrowser.com/">Bescottee</a><span>Android?????</span></header>
+<main><article><p class="by">Android Studio?????? <time datetime="2026-12-13">2026?12?13?</time></p>
+<h1>閉じたActivityが残るのはなぜ？ Android StudioとLeakCanaryで追うメモリリーク</h1><p class="lead">詳細画面を開いて戻る。何度か繰り返すとメモリ使用量が増える。こんなとき、グラフが元の高さまで下がるのを待つより、さっき閉じた詳細画面を誰が持っているのか調べる方が、修正箇所に早くたどり着けます。</p>
+<h2>まず、何を「閉じた」と呼ぶか決める</h2>
+<p>ここでは一覧と詳細が別々のActivityで、詳細の「戻る」で <code>DetailActivity</code> が終了するアプリを考えます。一覧は戻り先なので、詳細を表示中もメモリに残っていて自然です。一方、終了して <code>onDestroy()</code> を通った詳細画面が、操作のたびに一つずつ残るなら調べる価値があります。</p>
+<p>一つのActivityで画面を切り替えるアプリなら、観察対象も変えます。たとえばFragmentがバックスタックに残る構成では、<code>onDestroyView()</code> の後に古いViewが解放されるかを見ます。</p>
+<h2>小さな通知機能にリークを作ってみる</h2>
+<p>次のKotlinコードは、更新通知を受けたら画面タイトルを変える例です。原因を追えるよう、意図的に登録解除を省いています。手元の検証用プロジェクトで試してください。</p>
+<pre><code>object Updates {
+    val listeners = mutableSetOf&lt;() -&gt; Unit&gt;()
+}
+
+class DetailActivity : android.app.Activity() {
+    private val refresh: () -&gt; Unit = {
+        title = "更新しました"
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Updates.listeners.add(refresh)
+    }
+}</code></pre>
+<p>注目するのは <code>title</code> です。これはActivityのプロパティなので、ラムダは画面自身への参照を持ちます。画面を閉じても、プロセス内に残る <code>Updates</code> がこのラムダを持ち続けます。Setでも、別のActivityが作ったラムダは別の要素です。</p>
+<h2>Profilerで個数を数え、LeakCanaryで参照をたどる</h2>
+<ol><li>デバッグ可能なビルドで一覧を表示します。Android StudioのProfilerで対象プロセスを選び、ヒープダンプを取得します。クラス名で <code>DetailActivity</code> を探し、初期のインスタンス数を控えます。</li>
+<li>詳細を開いて戻る操作を5回繰り返します。画面遷移や非同期処理が終わってから、一覧で再度ダンプを取得します。残ったインスタンスを選び、Referencesで参照元をたどります。</li>
+<li>デバッグビルドに<a href="https://square.github.io/leakcanary/getting_started/">LeakCanaryを導入</a>した場合は、同じ操作で検出されたリークの参照経路を読みます。検出には待ち時間や件数の条件があるため、通知が出ないだけでは修正済みと判断できません。</li></ol>
+<p>今回のコードから予想できる経路を簡略化すると、次のようになります。実際の表示にはコレクションの内部配列なども登場します。</p>
+<pre><code>Updates.listeners
+  → 登録したラムダ
+    → 終了した DetailActivity</code></pre>
+<p>昔のEclipse MATでヒストグラムを比較していた作業が、ここでの個数の比較です。個数で異変を見つけた後、参照経路のうち自分で寿命を制御できる場所を探すと、修正方針が決まります。</p>
+<h2>表示中だけ受け取るなら、非表示になったら解除する</h2>
+<p>この例ではタイトルの更新が必要なのは画面が見えている間だけです。<code>onStart()</code> と対になる次の処理をDetailActivityに足します。</p>
+<pre><code>override fun onStop() {
+    Updates.listeners.remove(refresh)
+    super.onStop()
+}</code></pre>
+<p>解除時にも登録したものと同じ <code>refresh</code> を渡します。同じ処理を書いたラムダをその場で作り直すと、登録済みの要素を消せません。なお、非表示中の通知を取りこぼせない場合は、再表示時に最新の状態を読み直す仕組みも必要です。</p>
+<p>修正後はプロセスを起動し直し、同じ5往復をもう一度。確認するのは、一覧に戻った時点で登録が残らないこと、古い画面が累積しないこと、再び詳細を開くと通知が届くことの3点です。最後の確認で、解除しすぎて機能まで止めてしまう失敗を防げます。</p>
+<p>参考　<a href="https://developer.android.com/studio/profile/capture-heap-dump?hl=ja">Android Studioでのヒープダンプ取得</a> ／ <a href="https://square.github.io/leakcanary/fundamentals-how-leakcanary-works/">LeakCanaryの検出の仕組み</a></p>
+</article><footer><a href="https://andbrowser.com/development/knowhow/65/eclipse-android-memory-leak-mat/">????????</a><a href="https://andbrowser.com/">??????</a></footer></main></body></html>
