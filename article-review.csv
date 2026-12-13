@@ -1,0 +1,226 @@
+﻿ID,初回公開,タイトル,改訂前の本文文字数,区分,URL,????,?????
+3,2011-01-09,「あげる」アプリをリリース,202,開発記録,https://andbrowser.com/development/ageruapp/3/release-ageruapp/,index,no
+9,2011-02-01,おサイフケータイで簡単コミュニケーション「あげる」アプリの詳細紹介,1082,開発記録,https://andbrowser.com/development/ageruapp/9/ageruapp-info/,index,no
+48,2011-02-27,Titanium Mobileのインストール,1594,開発記録,https://andbrowser.com/titanium/48/titanium-mobile-install/,index,no
+59,2011-02-27,ソフトバンク様のアプリ情報ページで「あげる」アプリ紹介,296,開発記録,https://andbrowser.com/development/ageruapp/59/ageruapp-sb-intro/,index,no
+65,2011-04-03,メモリリークを発見！Androidアプリのメモリ解析手法,6224,開発記録,https://andbrowser.com/development/knowhow/65/eclipse-android-memory-leak-mat/,index,no
+96,2011-07-02,「Android デベロッパーラボ 東京 2011」参加報告,1317,開発記録,https://andbrowser.com/development/96/androiddeveloperlab2011-adl11jp/,index,no
+111,2011-07-04,Androidタブレット向けアプリ開発方法,7746,開発記録,https://andbrowser.com/development/111/androiddeveloperlab2011-adl11jp-codelab/,index,no
+140,2011-07-08,Androidタブレット向けアプリ開発方法　その２,1242,開発記録,https://andbrowser.com/development/140/androiddeveloperlab2011-adl11jp-codelab-part2/,index,no
+186,2011-07-15,1apkでAndroidタブレット向けとスマートフォン向けアプリを実現する方法,1242,開発記録,https://andbrowser.com/development/knowhow/186/1apk-tablet-phone-development/,index,no
+192,2011-07-18,1apkでAndroidタブレット向けとスマートフォン向けアプリを実現する方法　その２,2104,開発記録,https://andbrowser.com/development/knowhow/192/1apk-tablet-phone-development-2/,index,no
+226,2011-07-24,1apkでAndroidタブレット向けとスマートフォン向けアプリを実現する方法　その３,12246,開発記録,https://andbrowser.com/development/knowhow/226/1apk-tablet-phone-development-3/,index,no
+289,2011-08-18,メモリリークを発見！Androidアプリのメモリ解析手法　その２ OQL (Object Query Language)利用方法,3127,開発記録,https://andbrowser.com/development/knowhow/289/eclipse-android-memory-leak-mat-oql/,index,no
+361,2011-08-22,新しいタイル表示版Android Market の取得方法,643,開発記録,https://andbrowser.com/development/knowhow/361/android_market_how_to_update_new_version/,index,no
+393,2011-09-08,Android FragmentからのActivity呼び出し方法,3406,開発記録,https://andbrowser.com/development/knowhow/393/android-fragment2activity/,index,no
+413,2011-09-11,Androidアプリ開発向け Eclipse XML Formatter,1712,開発記録,https://andbrowser.com/development/knowhow/413/android-eclipse-xml-formatter/,index,no
+525,2011-10-16,au one Marketアプリの再インストール方法,1101,旧配布手順,https://andbrowser.com/au-kddi/525/au-one-market-reinstall/,noindex,no
+543,2011-10-29,Android Development Tools(ADT)15 更新内容,949,開発記録,https://andbrowser.com/development/knowhow/543/android-adt15-update-info/,index,no
+559,2011-11-08,android SDK Tools r15 での and build のエラー対処方法,1542,開発記録,https://andbrowser.com/development/knowhow/559/android-sdk-tools-r15-ant-build-error/,index,no
+589,2011-11-10,SDK Tools r15 の ant から proguard 利用方法,2100,開発記録,https://andbrowser.com/development/knowhow/589/android-sdk-tools-r15-ant-proguard/,index,no
+597,2011-11-09,Android Development Tools 15(ADT 15)のマイナーバージョンアップ,570,開発記録,https://andbrowser.com/development/knowhow/597/android-developer-tools-15-preview/,index,no
+612,2011-11-12,Android NDK r7 の更新情報,4674,旧版リファレンス,https://andbrowser.com/development/knowhow/612/android-ndk-r7-release/,noindex,no
+638,2011-11-25,Android Development Tools (ADT) 15.0.1 更新情報,754,開発記録,https://andbrowser.com/development/knowhow/638/adt-15-0-1-update-info/,index,no
+647,2011-12-04,adb shell pm list コマンドの端末ごとの違いについて,1235,開発記録,https://andbrowser.com/development/knowhow/647/adb-shell-pm-list/,index,no
+680,2011-12-16,SDK Tools r16 更新情報,731,開発記録,https://andbrowser.com/development/680/sdk-tools-r1/,index,no
+680,2011-12-16,SDK Tools r16 更新情報,731,開発記録,https://andbrowser.com/development/680/sdk-tools-r16/,index,no
+693,2011-12-16,Android Development Tools(ADT) 16 更新情報,311,開発記録,https://andbrowser.com/development/knowhow/693/android-adt-16/,index,no
+697,2011-12-18,Android Development Tools(ADT) r16.0.1 更新情報,459,開発記録,https://andbrowser.com/development/knowhow/697/adt-r16-0-1/,index,no
+712,2011-12-18,Android Lint の利用方法,6589,開発記録,https://andbrowser.com/development/knowhow/712/android-lint/,index,no
+770,2011-12-22,Android Support Package Rivision6 更新情報,801,開発記録,https://andbrowser.com/development/knowhow/770/android-support-package-r6/,index,no
+787,2011-12-25,Android Lint 解析内容の詳細を調査,8906,開発記録,https://andbrowser.com/development/knowhow/787/android-lint-check-rule-detail/,index,no
+856,2010-01-01,サイトマップ,0,全記事索引,https://andbrowser.com/uncategorized/856/sitemap/,noindex,no
+869,2012-05-03,SDK Tools Revision 17更新情報,2023,開発記録,https://andbrowser.com/development/knowhow/869/sdk-tools-r17/,index,no
+877,2012-05-03,SDK Tools Revision 18更新情報,557,開発記録,https://andbrowser.com/development/knowhow/877/sdk-tools-r18/,index,no
+883,2012-05-03,SDK Tools Revision 19更新情報,498,開発記録,https://andbrowser.com/development/knowhow/883/sdk-tools-r19/,index,no
+903,2013-06-25,auマーケットの簡単インストール方法,148,旧配布手順,https://andbrowser.com/au-kddi/903/au-market-app-install/,noindex,no
+918,2014-12-21,ADT(Android Developer Tools) ダウンロードURL一覧,4026,開発記録,https://andbrowser.com/development/918/old-adt-download-url/,index,no
+925,2012-07-09,Android4.1で追加された7インチレイアウトをソースコードから調査,2105,開発記録,https://andbrowser.com/development/925/7inch_layout_survey_from_sourcecode/,index,no
+963,2012-07-11,Android Development Tools(ADT) 20.0.0 更新情報,2034,開発記録,https://andbrowser.com/development/knowhow/963/android-adt20/,index,no
+975,2012-07-21,Android Development Tools(ADT) 20.0.1 更新情報,627,開発記録,https://andbrowser.com/development/knowhow/975/android-development-tools-adt-20-0-1/,index,no
+990,2012-07-25,Android Development Tools(ADT) 20.0.2 更新情報,293,開発記録,https://andbrowser.com/development/knowhow/990/android-development-tools-adt-20-0-2/,index,no
+1003,2012-08-13,[WP7] System.Windows.Interactivity.dll のエラー対処方法,1467,開発記録,https://andbrowser.com/windowsphone/1003/wp7-system-windows-interactivity-dll-erro/,index,no
+1016,2012-08-14,AndroidMarket(Google Play)にアプリをアップロードが失敗する条件（未解決）,887,開発記録,https://andbrowser.com/development/knowhow/1016/android-market-google-play-apk-upload-error-integer-value-to-android-manifest/,index,no
+1025,2012-08-27,Android Development Tools(ADT) 21 preview 2の更新情報,1560,開発記録,https://andbrowser.com/development/knowhow/1025/android-development-tools-adt-21-preview2/,index,no
+1037,2012-09-26,"Android Development Tools(ADT) 21 preview 3,4,5の更新情報",1906,開発記録,https://andbrowser.com/development/knowhow/1037/android-development-tools-ver21-preview3-4-5/,index,no
+1064,2012-12-21,自分専用執事で快適なAndroidアプリ開発を実現,7239,開発記録,https://andbrowser.com/development/1064/only-my-jenkins-for-android-app-build/,index,no
+1128,2012-12-25,コマンドラインからAndroid SDKをダウンロードするURL一覧,3686,開発記録,https://andbrowser.com/development/1128/android-sdk-download-for-cui/,index,no
+1159,2012-12-28,Androidタブレットアプリのホームアイコンは１段階大きなアイコンが必要,3568,開発記録,https://andbrowser.com/development/1159/android-tablet-app-is-required-bigger-launcher-icon/,index,no
+1246,2013-06-24,Android 4.2の「開発者向けオプション」を削除する方法,3891,開発記録,https://andbrowser.com/development/1246/how-to-remove-developer-options-for-android-4-2/,index,no
+1253,2013-02-16,Androidアプリのウェブ掲載やプレゼン資料に最適！Device Art Generator,914,開発記録,https://andbrowser.com/development/1253/android-device-art-generator/,index,no
+1256,2013-02-02,"2013年春モデル Xperia Z, Xperia Tablet Z ワールド　タッチ＆トライに参加しました",3194,開発記録,https://andbrowser.com/development/1256/xperia-z-world-touch-and-try/,index,no
+1330,2013-02-15,Android Development Tools(ADT) 21.1.0 更新情報,871,開発記録,https://andbrowser.com/development/1330/android-development-tools-adt-21-1-0/,index,no
+1402,2013-02-04,"JB14%,ICS29%,GB45%。2013年2月4日時点のAndroid Platform バージョンの割合",317,月別統計,https://andbrowser.com/android-sdk/1402/february-4-2013-android-platform-versions/,noindex,no
+1410,2013-01-03,JBが10%を初めて超えた。2013年1月3日時点のAndroid Platform バージョンの割合,335,月別統計,https://andbrowser.com/android-sdk/1410/january-3-2013-android-platform-versions/,noindex,no
+1416,2012-12-03,GBがまだ50%存在。2012年12月3日時点のAndroid Platform バージョンの割合,336,月別統計,https://andbrowser.com/android-sdk/1416/december-3-2012-android-platform-versions/,noindex,no
+1438,2012-10-01,GB56%からICS24%に世代交代な傾向。2012年10月1日時点のAndroid Platform バージョンの割合,322,月別統計,https://andbrowser.com/android-sdk/1438/october-1-2012-android-platform-versions/,noindex,no
+1441,2012-11-01,"ICS,JBが強い勢い。2012年11月1日時点のAndroid Platform バージョンの割合",320,月別統計,https://andbrowser.com/android-sdk/1441/november-1-2012-android-platform-versions/,noindex,no
+1451,2012-09-04,GBが60%割り、ICS20%超え。2012年9月4日時点のAndroid Platform バージョンの割合,340,月別統計,https://andbrowser.com/android-sdk/1451/september-4-2012-android-platform-versions/,noindex,no
+1461,2012-08-01,JBが初登場で0.8%。2012年8月1日時点のAndroid Platform バージョンの割合,346,月別統計,https://andbrowser.com/android-sdk/1461/august-1-2012-android-platform-versions/,noindex,no
+1464,2012-07-02,GB減少傾向でも63%。2012年7月2日時点のAndroid Platform バージョンの割合,323,月別統計,https://andbrowser.com/android-sdk/1464/july-2-2012-android-platform-versions/,noindex,no
+1468,2012-06-01,GB最強の65%。2012年6月1日時点のAndroid Platform バージョンの割合,257,月別統計,https://andbrowser.com/android-sdk/1468/june-1-2012-android-platform-versions/,noindex,no
+1491,2013-03-06,"JB以外は減少傾向。JB17%,ICS29%,GB44%。2013年3月4日時点のAndroid Platform バージョンの割合",311,月別統計,https://andbrowser.com/android-sdk/1491/march-4-2013-android-platform-versions/,noindex,no
+1501,2013-03-10,Androidアプリのadmob収益の受領方法,2662,開発記録,https://andbrowser.com/development/1501/receive-admob-profit-for-android-app/,index,no
+1540,2013-03-11,"シャープの最新Android端末のUSB, ADB ドライバの入手先",181,短いメモ・外部資料,https://andbrowser.com/android-sdk/1540/sharp-latest-android-usb-adb-driver/,noindex,no
+1562,2013-03-13,Androidアプリのadmob収益の受領方法　その２,265,開発記録,https://andbrowser.com/android-sdk/1562/receive-admob-profit-for-android-app-no2/,index,no
+1578,2013-03-14,Android Development Tools(ADT) 21.1.0 更新情報,830,開発記録,https://andbrowser.com/development/1578/android-development-tools-adt-21-1-0-2/,index,no
+1578,2013-05-16,Android Development Tools(ADT) 22.0.0 更新情報,634,開発記録,https://andbrowser.com/development/1578/android-development-tools-adt-22-0-0/,index,no
+1578,2013-05-31,Android Development Tools(ADT) 22.0.1 更新情報,405,開発記録,https://andbrowser.com/development/1578/android-development-tools-adt-22-0-1/,index,no
+1578,2013-07-24,Android Development Tools(ADT) 22.0.4 更新情報,351,開発記録,https://andbrowser.com/development/1578/android-development-tools-adt-22-0-4/,index,no
+1578,2014-05-01,ADT 22.6.3 and SDK Tools 22.6.3 更新情報,392,開発記録,https://andbrowser.com/development/1578/android-development-tools-adt-22-6/,index,no
+1593,2013-04-17,CNETで「togmail」アプリをご紹介頂きました。,476,開発記録,https://andbrowser.com/development/1593/cnet-introduced-togmail/,index,no
+1606,2013-04-16,ICS以上で54%に増加。2013年4月2日時点のAndroid Platform バージョンの割合,314,月別統計,https://andbrowser.com/android-sdk/1606/april-2-2013-android-platform-versions/,noindex,no
+1612,2013-04-18,apkファイルからxmlファイルを取得する方法,2043,開発記録,https://andbrowser.com/android-sdk/1612/get-xml-file-from-apk/,index,no
+1641,2013-04-28,"未実装メソッドの自動補完時の引数名(arg0, arg1…)を正しいものにする方法",1321,開発記録,https://andbrowser.com/development/1641/modify-argument-name-for-unimplement-mandatory-method/,index,no
+1713,2013-05-08,JB(28.4%)に増加でICS超える。2013年5月1日時点のAndroid Platform バージョンの割合,312,月別統計,https://andbrowser.com/android-sdk/platform-versions-android-sdk/1713/may-1-2013-android-platform-versions/,noindex,no
+1729,2013-05-12,Developer console で dlxj という謎の端末を発見,246,開発記録,https://andbrowser.com/android-sdk/1729/what-is-dlxj-on-google-play-developer-console/,index,no
+1738,2013-05-14,ADT r22まもなく？,146,短いメモ・外部資料,https://andbrowser.com/android-sdk/1738/branch_for_adt_r22/,noindex,no
+1747,2013-05-16,Android Development Tools(ADT) 22.0.0 更新情報,634,開発記録,https://andbrowser.com/development/1747/android-development-tools-adt-22-0-0/,index,no
+1757,2013-05-17,"Android Support Package, revision 13 更新情報",554,開発記録,https://andbrowser.com/development/1757/android-support-package-revision-13-may-2013/,index,no
+1772,2013-05-25,"ADT 22 ,Tools 22 リリース情報",847,開発記録,https://andbrowser.com/android-sdk/1772/android-development-tools-adt-22-release-info/,index,no
+1784,2013-05-31,Android Development Tools(ADT) 22.0.1 更新情報,405,開発記録,https://andbrowser.com/development/1784/android-development-tools-adt-22-0-1/,index,no
+1790,2013-06-06,JB&ICSで58.6%に増加。2013年6月3日時点のAndroid Platform バージョンの割合,333,月別統計,https://andbrowser.com/android-sdk/platform-versions-android-sdk/1790/june-3-2013-android-platform-versions/,noindex,no
+1860,2013-07-11,JB 37.7%に増加。ついにGBを超える。2013年7月8日時点のAndroid Platform バージョンの割合,333,月別統計,https://andbrowser.com/android-sdk/platform-versions-android-sdk/1860/july-8-2013-android-platform-versions/,noindex,no
+1869,2013-07-24,Android Development Tools(ADT) 22.0.4 更新情報,351,開発記録,https://andbrowser.com/development/1869/android-development-tools-adt-22-0-4/,index,no
+1873,2013-07-29,Android4.3 から 4K解像度に対応し、xxxhdpi が追加,1370,開発記録,https://andbrowser.com/development/1873/android4-3-add-xxxhdpi/,index,no
+1880,2013-08-05,android4.3(API 18)で追加されたTextToSpeechのAPI,2321,開発記録,https://andbrowser.com/development/1880/android4-3-add-texttospeech-api/,index,no
+1905,2013-08-03,JB 40%を超える。ICSも少しずつ減少。2013年8月1日時点のAndroid Platform バージョンの割合,333,月別統計,https://andbrowser.com/android-sdk/platform-versions-android-sdk/1905/august-1-2013-android-platform-versions/,noindex,no
+1937,2013-08-10,android4.3(API 18)で追加されたSparseLongArrayクラス,1301,開発記録,https://andbrowser.com/development/1937/sparselongarray-is-added-on-android4-3/,index,no
+1953,2013-08-11,Androidアプリ開発時に迷った場合にオススメのカラーコード,5194,開発記録,https://andbrowser.com/development/1953/android-app-recommend-color-code/,index,no
+1978,2013-08-11,ASM(AndroidScreenMonitor)をexe化する方法,1261,開発記録,https://andbrowser.com/development/1978/asm-jar-is-created-windows-exe-runtime/,index,no
+2014,2013-08-13,Galaxy版 Androidアプリのウェブ掲載やプレゼン資料に最適！Device Art Generator,632,開発記録,https://andbrowser.com/development/2014/galaxy-android-device-art-generator/,index,no
+2031,2013-08-15,"古いSDK Tools, SDK Platform-tools, Build Toolsのダウンロードリンク一覧",3530,開発記録,https://andbrowser.com/android-sdk/2031/old-sdk-tools-and-sdk-platforms-tools-download-url/,index,no
+2048,2013-08-16,SDK Managerが取得するxmlファイル(2013/08/15時点),20664,旧版リファレンス,https://andbrowser.com/android-sdk/2048/sdk-manager-get-from-xml-file/,noindex,no
+2059,2013-08-17,SDK Managerが取得するxmlファイル（その２）(2013/08/16時点),34454,開発記録,https://andbrowser.com/android-sdk/2059/sdk-manager-get-from-xml-file-no2/,index,no
+2097,2013-08-26,JB4.3 Android4.3(JellyBean)x86向けエミュレータイメージのインストール方法,1155,開発記録,https://andbrowser.com/development/2097/andorid-jelly-bean-x86-emulator-system-image-to-install/,index,no
+2126,2013-09-18,JB45.1%で主流に。2013年9月4日時点のAndroid Platform バージョンの割合,390,月別統計,https://andbrowser.com/android-sdk/platform-versions-android-sdk/2126/september-4-2013-android-platform-versions/,noindex,no
+2134,2013-09-18,Android Development Tools(ADT) 22.2 更新情報,332,開発記録,https://andbrowser.com/development/2134/android-development-toolsadt-22-2/,index,no
+2140,2013-10-13,JB 4.3が登場。2013年10月2日時点のAndroid Platform バージョンの割合,384,月別統計,https://andbrowser.com/android-sdk/platform-versions-android-sdk/2140/october-2-2013-android-platform-versions/,noindex,no
+2148,2013-10-15,Android Development Tools(ADT) 22.2.1 更新情報,224,開発記録,https://andbrowser.com/development/2148/android-development-toolsadt-22-2-1/,index,no
+2155,2013-11-09,"JB(API 16,17,18)で50%越え。2013年11月1日時点のAndroid Platform バージョンの割合",402,月別統計,https://andbrowser.com/android-sdk/2155/ovember-1-2013-android-platform-versions/,noindex,no
+2164,2013-12-24,KitKat登場。2013年12月2日時点のAndroid Platform バージョンの割合,421,月別統計,https://andbrowser.com/android-sdk/platform-versions-android-sdk/2164/december-1-2013-android-platform-versions/,noindex,no
+2173,2013-12-30,Nexus5向けのお薦めケース,523,開発記録,https://andbrowser.com/device/2173/nexus5-case/,index,no
+2201,2014-01-15,【プレゼンに最適】eclipseのフォントサイズ変更方法(kepler(4.3)で動作確認）,437,開発記録,https://andbrowser.com/development/knowhow/2201/eclipse-font-size-change-tarlog-plugins/,index,no
+2215,2014-01-26,リリース済みアプリのAdmobをGoogle Play services対応する方法,2850,開発記録,https://andbrowser.com/development/2215/google-play-service-for-android-admob/,index,no
+2238,2014-01-28,JBが多数派に。2014年1月8日時点のAndroid Platform バージョンの割合,421,月別統計,https://andbrowser.com/android-sdk/2238/january-8-2014-android-platform-versions/,noindex,no
+2250,2014-02-05,(2014/02/05時点)SDK Managerが取得するXMLデータ一覧,7322,開発記録,https://andbrowser.com/android-sdk/2250/20140205_sdk_manager_material/,index,no
+2257,2014-02-05,eclipse emacsキーバインドと設定方法,260,開発記録,https://andbrowser.com/development/2257/eclipse-emacs-keybinding/,index,no
+2264,2014-02-23,JBが主流派。2014年2月4日時点のAndroid Platform バージョンの割合,420,月別統計,https://andbrowser.com/android-sdk/2264/february-4-2014-android-platform-versions/,noindex,no
+2273,2014-03-09,JBで60%超。2014年3月3日時点のAndroid Platform バージョンの割合,701,月別統計,https://andbrowser.com/android-sdk/platform-versions-android-sdk/2273/march-3-2014-android-platform-versions/,noindex,no
+2281,2014-03-23,"SDK Tools, Revision 22.6 更新情報",1174,開発記録,https://andbrowser.com/development/2281/android-development-toolsadt-22-6/,index,no
+2285,2014-03-23,"SDK Tools, Revision 22.6.1 更新情報",606,開発記録,https://andbrowser.com/development/2285/android-development-toolsadt-22-6-1/,index,no
+2299,2014-03-27,"SDK Tools, Revision 22.6.2 更新情報",411,開発記録,https://andbrowser.com/android-sdk/2299/android-development-toolsadt-22-6-2/,index,no
+2306,2014-04-11,KKが5%超。2014年4月1日時点のAndroid Platform バージョンの割合,702,月別統計,https://andbrowser.com/android-sdk/platform-versions-android-sdk/2306/april-2014-android-platform-versions/,noindex,no
+2310,2014-09-23,Nexus5向けワイヤレス充電(Qi)対応モバイルバッテリー（本体とスマホの同時充電可能）,538,開発記録,https://andbrowser.com/device/2310/wireless-mobile-battery-for-nexus/,index,no
+2315,2014-04-20,Androidアプリから利用できる任意のフォントファイル情報,637,開発記録,https://andbrowser.com/development/2315/what-font-type-does-android-app-is-adopt/,index,no
+2327,2014-05-10,Android XML Tools Attributes,1283,開発記録,https://andbrowser.com/android-sdk/2327/android-xml-tools-attributes/,index,no
+2332,2014-05-01,ADT 22.6.3 and SDK Tools 22.6.3 更新情報,392,開発記録,https://andbrowser.com/development/2332/android-development-tools-adt-22-6-3/,index,no
+2339,2014-05-07,CrashlyticsでAndroidアプリの品質向上を実現,3730,開発記録,https://andbrowser.com/development/2339/andrpid-app-use-crashlytics/,index,no
+2394,2014-05-08,KKが8.5%。2014年5月1日時点のAndroid Platform バージョンの割合,700,月別統計,https://andbrowser.com/android-sdk/platform-versions-android-sdk/2394/may-2014-android-platform-versions/,noindex,no
+2459,2014-05-09,SDK Tools 22.6.3 archieve is not yet,261,開発記録,https://andbrowser.com/development/2459/sdk-tools-22-6-3-archieve-is-not-yet/,index,no
+2473,2014-05-12,au isai FL は XXX High DPI 端末！4.4ソースコード調査,6494,開発記録,https://andbrowser.com/development/2473/au-isai-fl-xxxhdpi/,index,no
+2502,2014-05-21,Google Play Services 4.4（邦訳）,1798,開発記録,https://andbrowser.com/development/2502/google-play-services-4-4/,index,no
+2515,2014-05-26,Android開発向けに役に立つサイト一覧,2986,開発記録,https://andbrowser.com/development/2515/android-dev-useful-site/,index,no
+2554,2014-05-29,Gradleがプロキシ経由で依存関係を取得できないときの設定場所,67,改訂,https://andbrowser.com/development/2554/command-line-gradlew-add-proxy/,index,yes
+2562,2014-05-31,TextView.setText(null)の挙動,713,開発記録,https://andbrowser.com/development/2562/android-textview-settext-api-to-null/,index,no
+2570,2014-06-01,build.gradle向けテストカバレッジの取得設定,987,開発記録,https://andbrowser.com/event/2570/android-test-covarage-for-build-gradle/,index,no
+2580,2014-06-01,githubkaigiに参加。発表資料リンク追加,786,開発記録,https://andbrowser.com/event/2580/atend-githubkaigi/,index,no
+2608,2014-06-02,Deploygate Bakusoku Iterations Tokyo 1に参加,821,開発記録,https://andbrowser.com/event/2608/deploygate-bakusouk-iterations-tokyo-1/,index,no
+2631,2014-06-05,Groovy on Androidを読み直す。ビルド用のGroovyはどこで動く？,0,改訂,https://andbrowser.com/development/2631/groovy-on-android/,index,yes
+2637,2014-06-06,github製エディタ Atom for Windows 入手方法（非公式ビルド）,885,開発記録,https://andbrowser.com/git/2637/github-the-hackable-editor-atom-for-windows/,index,no
+2663,2014-06-07,Git入門の復習用に、ステージ前後の差分を見比べる,68,改訂,https://andbrowser.com/git/2663/github-git-workshop/,index,yes
+2666,2014-06-27,cygwinでgit2.0のビルド方法,256,開発記録,https://andbrowser.com/git/2666/cygwin-git2-build/,index,no
+2668,2014-06-14,Android Wear Sample and library download,102,短いメモ・外部資料,https://andbrowser.com/development/2668/android-wear-sample-and-library-download/,noindex,no
+2670,2014-06-14,GitHubのREADMEは何人に読まれた？ 閲覧数から分かること,20,改訂,https://andbrowser.com/development/2670/github-readme-analytics/,index,yes
+2674,2014-06-15,間違った名前、メールアドレスでのcommitの修正方法,1481,開発記録,https://andbrowser.com/git/2674/how-to-modify-wrong-username-email-for-git-commit/,index,no
+2690,2014-06-16,Windowsでgradlewの改行に警告が出たら、作業ツリーとインデックスを比べる,111,改訂,https://andbrowser.com/git/2690/lf-will-be-replaced-by-crlf-in-gradlew/,index,yes
+2692,2014-06-16,手元のファイルを残してGitの追跡だけを外す手順,158,改訂,https://andbrowser.com/git/2692/how-to-remove-already-git-add-commit-file-filder/,index,yes
+2700,2014-06-19,Android Wear,286,短いメモ・外部資料,https://andbrowser.com/development/2700/android-wear-install/,noindex,no
+2703,2014-06-21,Android Stdio向けGradleで利用できるlibraryのdependencies一覧,191,短いメモ・外部資料,https://andbrowser.com/development/2703/android-stdio-gradle-library-dependencies/,noindex,no
+2707,2014-06-23,WWDC振り返り勉強会の資料まとめ,362,開発記録,https://andbrowser.com/development/2707/wwdc-report-at-cookpad/,index,no
+2727,2014-06-25,Android Stdio 便利ショートカット(emacs設定中）,1070,開発記録,https://andbrowser.com/android-sdk/2727/android-stdio-usefulshotcut/,index,no
+2730,2014-06-26,.gitconfig,861,開発記録,https://andbrowser.com/git/2730/gitconfig/,index,no
+2733,2014-06-28,eclipseの既存アプリをAndroid Stdio形式に変更する場合のポイント,468,開発記録,https://andbrowser.com/android-sdk/2733/what-key-point-of-eclipse-export-to-android-stdio-build/,index,no
+2770,2014-06-27,(2014/06/27時点)SDK Managerが取得するXMLデータ一覧,80651,開発記録,https://andbrowser.com/android-sdk/2770/20140627_sdk_manager_material/,index,no
+2770,2014-06-27,(2014/06/27時点)SDK Managerが取得するXMLデータ一覧（その２）,168280,開発記録,https://andbrowser.com/android-sdk/2770/20140627_sdk_manager_material_ver2/,index,no
+2770,2014-06-27,(2014/06/27時点)SDK Managerが取得するXMLデータ一覧（その３）,39281,開発記録,https://andbrowser.com/android-sdk/2770/20140627_sdk_manager_material_ver3/,index,no
+2780,2014-06-27,(2014/06/27時点)SDK Managerが取得するXMLデータ一覧（その３）,39281,開発記録,https://andbrowser.com/android-sdk/2780/20140627_sdk_manager_material_ver3/,index,no
+2804,2014-06-28,AndroidStdio 0.8.0 から0.8.1への更新方法,527,開発記録,https://andbrowser.com/android-sdk/2804/how-to-update-android-stdio-from-0-8-0-to-0-8-1/,index,no
+2823,2014-06-29,Gitで無視されたファイルを一覧にし、どのルールが原因か調べる,70,改訂,https://andbrowser.com/git/2823/git-exclude-tracking-file-list/,index,yes
+2832,2014-07-05,Docker Meetup Tokyo #3の資料リンク,784,開発記録,https://andbrowser.com/development/2832/docker-meetup-tokyo-3/,index,no
+2839,2014-07-14,(2014/07/14時点)SDK Managerが取得するXMLデータ一覧,39670,開発記録,https://andbrowser.com/android-sdk/2839/20140713_sdk_manager_material/,index,no
+2850,2014-08-24,Android Studio 0.8.7 リリース（邦訳）,1363,開発記録,https://andbrowser.com/development/2850/android-stdio-0-8-7/,index,no
+2859,2014-09-22,Picasssoサンプルアプリのビルドエラー解決方法,1615,開発記録,https://andbrowser.com/development/knowhow/2859/how-to-resolve-to-build-android-picasso-sample-app/,index,no
+2901,2014-10-29,yosemite で golang 開発環境のliteIDEの構築方法,309,開発記録,https://andbrowser.com/mac/2901/yosemite-golang-liteide-gdb/,index,no
+2913,2014-11-09,Mac Book Pro 13 retinaにインストールする必須アプリ,974,開発記録,https://andbrowser.com/mac/2913/mac-book-pro-13-retina-first-install-recommend-app/,index,no
+2949,2014-11-24,WindowsからMACに乗り換えた後に必須なアプリ,140,短いメモ・外部資料,https://andbrowser.com/mac/2949/mondatory-app-from-windows-to-mac/,noindex,no
+2954,2014-11-25,EngadjetFes2014 Winterで面白かったリンク,75,短いメモ・外部資料,https://andbrowser.com/event/2954/engadjetfes2014-winter-link/,noindex,no
+2959,2014-11-28,ANDROID 3RD PARTY USB VENDOR ID LIST — DO NOT EDIT,2462,開発記録,https://andbrowser.com/development/2959/android-3rd-party-usb-vendor-id-list-do-not-edit/,index,no
+2973,2014-12-04,UI Crunch #2 に参加しました。,794,開発記録,https://andbrowser.com/event/2973/ui-crunch-2/,index,no
+2994,2014-12-07,Android 開発アンチパターン勉強会 #1,408,開発記録,https://andbrowser.com/event/2994/android-%25E9%2596%258B%25E7%2599%25BA%25E3%2582%25A2%25E3%2583%25B3%25E3%2583%2581%25E3%2583%2591%25E3%2582%25BF%25E3%2583%25BC%25E3%2583%25B3%25E5%258B%2589%25E5%25BC%25B7%25E4%25BC%259A-1/,index,no
+3013,2014-12-19,えびスタ！#1【クックパッド × Retty × VASILY × UZABASE】 参加報告,1866,開発記録,https://andbrowser.com/event/3013/ebista-1/,index,no
+3042,2014-12-30,Intel Edison + Intel Edison Kit for Arduino + GROVE スターターキットの更新方法,102695,開発記録,https://andbrowser.com/intel-edison/3042/intel-edison-intel-edison-kit-for-arduino-grove-starter-kit/,index,no
+3060,2014-12-31,opkg コマンドのヘルプ,2818,開発記録,https://andbrowser.com/intel-edison/3060/opkg-command-help/,index,no
+3066,2014-12-30,Intel Edison への ssh 接続,398,開発記録,https://andbrowser.com/intel-edison/3066/intel-edison-wifi-ssh/,index,no
+3081,2014-12-31,xdk-daemonのアップデート方法（XDK IOT Editionでエラーがでる場合）,85217,開発記録,https://andbrowser.com/intel-edison/3081/intel-xdk-iot-edition-connect-error/,index,no
+3084,2014-12-31,mraaを便利に利用できるUPMライブラリ,334,短いメモ・外部資料,https://andbrowser.com/intel-edison/3084/mraa-convinient-library-upm/,noindex,no
+3092,2014-12-31,edison上のlibmraaとupmのバージョン確認方法,252,開発記録,https://andbrowser.com/intel-edison/3092/how-to-checklimraa-and-upm-check-version-on-edison/,index,no
+3098,2014-12-31,edison + grove shield + LCD kit でLCDにテキストがでない場合,321,開発記録,https://andbrowser.com/intel-edison/3098/how-to-fix-edison-grove-lcd-kit/,index,no
+3107,2015-01-01,Intel edison boot log,6137,開発記録,https://andbrowser.com/intel-edison/3107/intel-edison-boot-log/,index,no
+3110,2015-01-02,Intel XDK IOT,310,開発記録,https://andbrowser.com/intel-edison/3110/intel-xdk-iot/,index,no
+3112,2015-01-01,Intel XDK IOTからファイルアップロード時のエラー対応,783,開発記録,https://andbrowser.com/intel-edison/3112/how-to-resolve-error-error-extracting-update-error-command-failed/,index,no
+3121,2015-01-01,Grove module sample code for UPM,4799,開発記録,https://andbrowser.com/intel-edison/3121/grove-module-js-sample-code-upm/,index,no
+3171,2015-04-13,Crashlytics ライブラリの Android Studio対応,2281,開発記録,https://andbrowser.com/development/3171/how-to-import-from-crashlytics-android-library-to-android-studio/,index,no
+3173,2015-01-24,Intel EdisonとXDKの接続が止まった時点をログで探す,184,改訂,https://andbrowser.com/intel-edison/3173/intel-edison-log-output/,index,yes
+3177,2015-01-24,Intel edison の電源,31,短いメモ・外部資料,https://andbrowser.com/intel-edison/3177/intel-edison-ac-power/,noindex,no
+3179,2015-01-24,Intel XDKからEdisonに送ったファイルはどこにある？,32,改訂,https://andbrowser.com/intel-edison/3179/intel-xdk-iot-edition-upload-location/,index,yes
+3181,2015-01-24,Intel Edisonの容量が足りない問題への対処,143,短いメモ・外部資料,https://andbrowser.com/intel-edison/3181/how-to-resolve-for-lack-of-root-storage/,noindex,no
+3185,2015-01-27,Intel edison arduino breakout DC power jack 7V-15V 500mA,411,開発記録,https://andbrowser.com/intel-edison/3185/intel-edison-arduino-breakout-dc-power-jack-7v-15v-500ma/,index,no
+3192,2015-02-01,Intel Edison ユーザグループ勉強会メモ,677,開発記録,https://andbrowser.com/intel-edison/3192/intel-edison-user-group/,index,no
+3195,2015-01-30,intel edison recommended site,212,短いメモ・外部資料,https://andbrowser.com/intel-edison/3195/intel-edison-recommended-site/,noindex,no
+3197,2015-01-30,FRISKケースに入るEdison用ベース基板 Henry,107,短いメモ・外部資料,https://andbrowser.com/intel-edison/3197/edison-frisk-case-henry/,noindex,no
+3222,2015-01-31,mraa upm update,365,開発記録,https://andbrowser.com/intel-edison/3222/mraa-upm-update/,index,no
+3226,2015-01-31,Edison Grove RGB LED,534,開発記録,https://andbrowser.com/intel-edison/3226/edison-grove-rgb-led/,index,no
+3243,2015-01-31,edison arduino board PWM ジャンパーピン設定方法,408,開発記録,https://andbrowser.com/intel-edison/3243/edison-arduino-board-pwm-%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25B3%25E3%2583%2591%25E3%2583%25BC%25E3%2583%2594%25E3%2583%25B3%25E8%25A8%25AD%25E5%25AE%259A%25E6%2596%25B9%25E6%25B3%2595/,index,no
+3265,2015-01-31,edison arduino board アナログ入力,213,開発記録,https://andbrowser.com/intel-edison/3265/edison-arduino-board-%25E3%2582%25A2%25E3%2583%258A%25E3%2583%25AD%25E3%2582%25B0%25E5%2585%25A5%25E5%258A%259B/,index,no
+3271,2015-01-31,edison向けリチウムイオンバッテリー,205,開発記録,https://andbrowser.com/intel-edison/3271/edison%25E5%2590%2591%25E3%2581%2591%25E3%2583%25AA%25E3%2583%2581%25E3%2582%25A6%25E3%2583%25A0%25E3%2582%25A4%25E3%2582%25AA%25E3%2583%25B3%25E3%2583%2590%25E3%2583%2583%25E3%2583%2586%25E3%2583%25AA%25E3%2583%25BC/,index,no
+3276,2015-02-01,Edison Arduino Board上の3つのLEDの意味,364,開発記録,https://andbrowser.com/intel-edison/3276/edison-arduino-board-three-led-location/,index,no
+3287,2014-06-27,(2014/06/27時点)SDK Managerが取得するXMLデータ一覧,80651,開発記録,https://andbrowser.com/android-sdk/3287/20140627_sdk_manager_material-2/,index,no
+3295,2015-02-01,Intel Edison GPIO multiplexing guide,143,短いメモ・外部資料,https://andbrowser.com/intel-edison/3295/intel-edison-gpio-multiplexing-guide/,noindex,no
+3301,2015-02-04,intel edison date setting JST,464,開発記録,https://andbrowser.com/intel-edison/3301/intel-edison-date-setting-jst/,index,no
+3306,2015-02-08,Intel Edison R2 beta firmware release,307,開発記録,https://andbrowser.com/intel-edison/3306/intel-edison-r2-beta-firmware-release/,index,no
+3313,2015-02-08,Intel Edison R2 beta firmware Enhancements,1088,開発記録,https://andbrowser.com/intel-edison/3313/intel-edison-r2-beta-firmware-enhancements/,index,no
+3320,2015-02-08,Intel Edison R2 Firmware beta remaining issues,627,開発記録,https://andbrowser.com/intel-edison/3320/intel-edison-r2-firmware-beta-remaining-issues/,index,no
+3326,2015-02-08,Intel Edison R2 Firmware beta resolved issue,4584,開発記録,https://andbrowser.com/uncategorized/3326/intel-edison-r2-firmware-beta-resolved-issue/,index,no
+3332,2015-02-08,Intel Edison R2 Firmware beta known issues,1302,開発記録,https://andbrowser.com/intel-edison/3332/intel-edison-r2-firmware-beta-known-issues/,index,no
+3342,2015-02-11,Intel Edison R2 firmware,14361,開発記録,https://andbrowser.com/intel-edison/3342/intel-edison-r2-firmware/,index,no
+3346,2015-02-11,intel edison wifi status,281,開発記録,https://andbrowser.com/intel-edison/3346/intel-edison-wifi-status/,index,no
+3349,2015-02-11,Intel Edison R2 beta firmware boot log,7362,開発記録,https://andbrowser.com/intel-edison/3349/intel-edison-r2-beta-firmware-boot-log/,index,no
+3353,2015-02-11,Intel Edison setup command line tool,1014,開発記録,https://andbrowser.com/intel-edison/3353/intel-edison-setup-command-line-tool/,index,no
+3359,2015-02-11,Intel Edison AC Addapter,188,短いメモ・外部資料,https://andbrowser.com/intel-edison/3359/intel-edison-ac-addapter/,noindex,no
+3363,2015-02-14,Intel Edison R2 announce postmortem,155,短いメモ・外部資料,https://andbrowser.com/intel-edison/3363/intel-edison-r2-announce-postmortem/,noindex,no
+3372,2015-02-21,Intel Edison firmware download link,214,短いメモ・外部資料,https://andbrowser.com/intel-edison/3372/intel-edison-firmware-download-link/,noindex,no
+3380,2015-02-28,Intel Edison 購入時のバージョン,234,開発記録,https://andbrowser.com/intel-edison/3380/intel-edison-%25E8%25B3%25BC%25E5%2585%25A5%25E6%2599%2582%25E3%2581%25AE%25E3%2583%2590%25E3%2583%25BC%25E3%2582%25B8%25E3%2583%25A7%25E3%2583%25B3/,index,no
+3382,2015-02-28,Intel Edison の購入からww05ファームウェアの更新ログ,23076,開発記録,https://andbrowser.com/intel-edison/3382/intel-edison-buying-status-to-update-firmware-ww05/,index,no
+3389,2015-03-08,edison flashall スクリプト利用時のエラー,668,開発記録,https://andbrowser.com/intel-edison/3389/edison-flashall-%25E3%2582%25B9%25E3%2582%25AF%25E3%2583%25AA%25E3%2583%2597%25E3%2583%2588%25E5%2588%25A9%25E7%2594%25A8%25E6%2599%2582%25E3%2581%25AE%25E3%2582%25A8%25E3%2583%25A9%25E3%2583%25BC/,index,no
+3399,2015-03-10,mac で edison に flashall.shの失敗,698,開発記録,https://andbrowser.com/intel-edison/3399/result-for-flashall-to-edison-on-mac/,index,no
+3403,2015-03-11,systemd-modules-load.service のエラーで最初に読む2つのログ,76,改訂,https://andbrowser.com/intel-edison/3403/see-systemctl-status-systemd-modules-load-service-for-details/,index,yes
+3409,2015-03-11,http://iotdk.intel.com/sdk/upm-update/,108,短いメモ・外部資料,https://andbrowser.com/uncategorized/3409/httpiotdk-intel-comsdkupm-update/,noindex,no
+3413,2015-03-15,edison /boot partition を増やす方法,1128,開発記録,https://andbrowser.com/device/3413/edison-root-partition-add/,index,no
+3421,2015-03-15,url for opkg,928,開発記録,https://andbrowser.com/uncategorized/3421/url-for-opkg/,index,no
+3423,2015-03-29,windows flashall.bat execution log,964,開発記録,https://andbrowser.com/intel-edison/3423/windows-flashall-bat-execution-log/,index,no
+3428,2015-04-12,edison webcam利用方法,731,短いメモ・外部資料,https://andbrowser.com/intel-edison/3428/edison-webcam-how-to-use/,noindex,no
+3432,2015-04-12,A node.js BLE (Bluetooth low energy) central module,82,短いメモ・外部資料,https://andbrowser.com/intel-edison/3432/a-node-js-ble-bluetooth-low-energy-central-module/,noindex,no
+3477,2015-05-01,ARM-10の3Dデータ出力とIntel EdisonによるLED装飾とUSBカメラ配信,335,開発記録,https://andbrowser.com/intel-edison/3477/prototyping-for-edison/,index,no
+3496,2015-06-07,edison image ww18-15,452,開発記録,https://andbrowser.com/intel-edison/3496/edison-image-ww18-15/,index,no
+3498,2015-06-27,https://jcenter.bintray.com/com/android/tools/build/gradle/,59,短いメモ・外部資料,https://andbrowser.com/android-sdk/3498/httpsjcenter-bintray-comcomandroidtoolsbuildgradle/,noindex,no
+3500,2015-07-04,Edison で利用できる加速度センサーADXL345,134,短いメモ・外部資料,https://andbrowser.com/intel-edison/3500/accelerometer-adxl345-for-edison/,noindex,no
+3509,2015-08-14,twitter fabric maven library location,1251,開発記録,https://andbrowser.com/development/3509/twitter-fabric-maven-library-location/,index,no
+3513,2015-09-03,spoon android maven library URL(as of 20150904),399,開発記録,https://andbrowser.com/development/3513/spoon-android-maven-library-url/,index,no
+3516,2015-08-16,support-annotaion and espresso library differentation,536,開発記録,https://andbrowser.com/development/3516/support-annotaion-and-espresso-library-differentation/,index,no
+3520,2015-08-26,,225,開発記録,https://andbrowser.com/uncategorized/3520/3520/,index,no
+3523,2015-08-26,git config alias.fetch-pulls=fetch origin +refs/pull/*:refs/remotes/pull/*,70,短いメモ・外部資料,https://andbrowser.com/uncategorized/3523/git-config-alias-fetch-pullsfetch-origin-refspullrefsremotespull/,noindex,no
+3556,2015-11-21,2015/11/21時点の Intel Edison Firmware,14840,開発記録,https://andbrowser.com/uncategorized/3556/20151121-intel-edison-firmware/,index,no
+3567,2015-11-25,第23回potatotips参加報告,2808,開発記録,https://andbrowser.com/event/3567/potatotips-23/,index,no
+3583,2016-01-15,家族目線(HVC-C2W)SDKのAndroid版サンプルアプリ利用方法,1253,開発記録,https://andbrowser.com/development/3583/hvc-c2wsdk/,index,no
+3604,2010-01-01,Privacy Policy,4426,ポリシー,https://andbrowser.com/privacy/3604/privacy_policy/,index,no
