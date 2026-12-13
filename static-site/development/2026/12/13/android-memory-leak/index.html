@@ -9,7 +9,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3990916905813395"
      crossorigin="anonymous"></script>
 </head><body><header class="site"><a class="brand" href="/">Bescottee</a><nav><a href="/uncategorized/856/sitemap/">記事を探す</a><a href="/category/development/">Android開発</a><a href="/category/git/">Git</a><a href="/about/">運営者情報</a></nav></header><main class="">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "閉じたActivityが残るのはなぜ？ Android StudioとLeakCanaryで追うメモリリーク", "dateCreated": "2026-12-13", "datePublished": "2026-12-13", "inLanguage": "ja"}</script><article><p class="by">Android Studio?????? <time datetime="2026-12-13">2026?12?13?</time></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "閉じたActivityが残るのはなぜ？ Android StudioとLeakCanaryで追うメモリリーク", "dateCreated": "2026-12-13", "datePublished": "2026-12-13", "inLanguage": "ja"}</script><article><p class="by">Android Studio　·　作成日 <time datetime="2026-12-13">2026年12月13日</time></p>
 <h1>閉じたActivityが残るのはなぜ？ Android StudioとLeakCanaryで追うメモリリーク</h1><p class="lead">詳細画面を開いて戻る。何度か繰り返すとメモリ使用量が増える。こんなとき、グラフが元の高さまで下がるのを待つより、さっき閉じた詳細画面を誰が持っているのか調べる方が、修正箇所に早くたどり着けます。</p>
 <h2>まず、何を「閉じた」と呼ぶか決める</h2>
 <p>ここでは一覧と詳細が別々のActivityで、詳細の「戻る」で <code>DetailActivity</code> が終了するアプリを考えます。一覧は戻り先なので、詳細を表示中もメモリに残っていて自然です。一方、終了して <code>onDestroy()</code> を通った詳細画面が、操作のたびに一つずつ残るなら調べる価値があります。</p>
@@ -49,5 +49,5 @@ class DetailActivity : android.app.Activity() {
 <p>解除時にも登録したものと同じ <code>refresh</code> を渡します。同じ処理を書いたラムダをその場で作り直すと、登録済みの要素を消せません。なお、非表示中の通知を取りこぼせない場合は、再表示時に最新の状態を読み直す仕組みも必要です。</p>
 <p>修正後はプロセスを起動し直し、同じ5往復をもう一度。確認するのは、一覧に戻った時点で登録が残らないこと、古い画面が累積しないこと、再び詳細を開くと通知が届くことの3点です。最後の確認で、解除しすぎて機能まで止めてしまう失敗を防げます。</p>
 <p>参考　<a href="https://developer.android.com/studio/profile/capture-heap-dump?hl=ja">Android Studioでのヒープダンプ取得</a> ／ <a href="https://square.github.io/leakcanary/fundamentals-how-leakcanary-works/">LeakCanaryの検出の仕組み</a></p>
-</article><footer><a href="https://andbrowser.com/development/knowhow/65/eclipse-android-memory-leak-mat/">????????</a><a href="https://andbrowser.com/">??????</a></footer>
+</article><footer><a href="https://andbrowser.com/development/knowhow/65/eclipse-android-memory-leak-mat/">当時の記事を読む</a><a href="https://andbrowser.com/">トップへ戻る</a></footer>
 </main><footer class="site"><a href="/">© Bescottee</a><nav><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/3604/privacy_policy/">プライバシーポリシー</a></nav></footer></body></html>

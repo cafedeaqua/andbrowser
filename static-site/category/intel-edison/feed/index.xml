@@ -1376,7 +1376,7 @@ Saving Environment to MMC...<br />
 Writing to MMC(0)... done<br />
 Saving Environment to MMC...<br />
 Writing to redundant MMC(0)... done<br />
-resetting ...                                                                                                                                                                  �C�<br />
+resetting ... ［原文の一部は判読不能］<br />
 ******************************<br />
 PSH KERNEL VERSION: b0182929<br />
                 WR: 20104000<br />
@@ -1879,7 +1879,7 @@ Kernel command line: &#8220;root=PARTUUID=012b3303-34ac-284d-99b4-34e03a2335f4 r
 [  OK  ] Started Bluetooth rf kill event daemon.<br />
          Starting Daemon to load edison mcu app binary&#8230;<br />
 [  OK  ] Started Daemon to load edison mcu app binary.<br />
-Mх�ѥ����A��������cK�K{s�Kcc+��C˛KcK##�+����F���L��VRL mapped to 0xff213000<br />
+［原文の一部は判読不能］VRL mapped to 0xff213000<br />
         App size = 11484 bytes</p>
 <p>        App Authentication feature is disabled!<br />
         Resetting IPC</p>

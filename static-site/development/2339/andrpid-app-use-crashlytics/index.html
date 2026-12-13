@@ -38,7 +38,7 @@ Eclipseのメニューの以下のように Help -&gt; Install New Softwareか�
 <img alt="" class="aligncenter size-full wp-image-2368" height="642" src="/assets/content/uploads/2014/05/crashlytics_15.png" title="crashlytics_15" width="376"/></p>
 <p>自動的に追加してくれるコードは以下のものになります。</p>
 <ul>
-<li>AndroidManifest.xml の中に &lt;uses-permission android:name=”android.permission.INTERNET” /&gt;と  &lt;meta-data android:name=”com.crashlytics.ApiKey” android:value=”?????????”/&gt; の追加。(????の部分はpluginが自動的に適切な値をいれてくれます）
+<li>AndroidManifest.xml の中に &lt;uses-permission android:name=”android.permission.INTERNET” /&gt;と  &lt;meta-data android:name=”com.crashlytics.ApiKey” android:value=”YOUR_API_KEY”/&gt; の追加。(YOUR_API_KEYの部分はpluginが自動的に適切な値をいれてくれます）
 <li>ホームアプリから起動されるActivity の onCreate() の中に Crashlyticsの初期化コードを追加。具体的には、Crashlytics.start(this); の1行。
 <li>res/values/com_crashlytics_export_strings.xml ファイルを自動的に追加。中身がビルドするたびに変更されるため、SCMの管理対象外とします（.gitignore に追加）
 </li></li></li></ul>
