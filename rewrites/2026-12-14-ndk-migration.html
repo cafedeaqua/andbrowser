@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android NDK r7時代のプロジェクトを移す前に読む、3つの設定ファイル | Bescottee</title>
+<meta name="description" content="古いAndroidアプリを引き継いで、jniフォルダにAndroid.mkを見つけたら、最初に探すのはビルド方法と手元で作り直せないライブラリです。C++のコードが全部残っているように見えても、外部の.soが一つ足りないだけで、対応できる端末が変わります。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Android NDK r7時代のプロジェクトを移す前に読む、3つの設定ファイル", "dateCreated": "2026-12-14", "datePublished": "2026-12-14", "inLanguage": "ja"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 3em;max-width:940px;color:#203142;font:17px/1.95 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid #cbdcd9;color:#526774;font-size:.88rem}
+header a{font:bold 1.5rem system-ui;color:#163849;text-decoration:none}main{max-width:740px;margin:auto}
+h1,h2{line-height:1.5;text-wrap:pretty}h1{font-size:clamp(1.65rem,4vw,2.35rem);margin:10px 0 24px}h2{font-size:1.35rem;margin:2em 0 .8em;border-left:5px solid #08786b;padding-left:.65em}
+.by{margin:32px 0 0;color:#09695e;font-size:.92rem}.lead{background:#edf7f4;padding:1.2em;border-radius:8px}
+a{color:#00675e;text-underline-offset:3px}pre,.scroll{overflow:auto}pre{background:#142f40;color:#f6fbff;padding:1em;border-radius:8px;line-height:1.6}code{font-size:.92em}li{margin:.7em 0}ol,ul{padding-left:1.5em}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.55em;text-align:right;border-bottom:1px solid #cbdcd9}thead,tbody tr:nth-child(even){background:#edf7f4}caption{text-align:left;font-weight:bold}footer{border-top:1px solid #cbdcd9;border-bottom:0;margin-top:3em}
+</style></head>
+<body><header><a href="https://andbrowser.com/">Bescottee</a><span>Android開発ノート</span></header>
+<main><article><p class="by">Android NDK　·　作成日 <time datetime="2026-12-14">2026年12月14日</time></p>
+<h1>Android NDK r7時代のプロジェクトを移す前に読む、3つの設定ファイル</h1><p class="lead">古いAndroidアプリを引き継いで、jniフォルダにAndroid.mkを見つけたら、最初に探すのはビルド方法と手元で作り直せないライブラリです。C++のコードが全部残っているように見えても、外部の.soが一つ足りないだけで、対応できる端末が変わります。</p>
+<h2>r7の「Android 4.0対応」を読み直す</h2>
+<p>2011年11月に紹介したNDK r7の目玉の一つは、Android 4.0（API 14）で追加されたOpenMAX ALなどのネイティブAPIでした。当時のリリース記事を読んでも、今あるアプリがその機能を本当に使っているかまでは分かりません。</p>
+<p>そこで、古い音声処理アプリを例に、コードを書き換える前に調べる順番を整理します。以下は移行判断を説明するための架空の構成です。</p>
+<h2>1．Application.mkで古い指定を拾う</h2>
+<pre><code>APP_ABI := armeabi armeabi-v7a
+APP_STL := gnustl_static
+APP_PLATFORM := android-14</code></pre>
+<p>この3行には、CPU向けのバイナリ形式（ABI）、C++標準ライブラリ、ネイティブ側が想定する最低APIレベルという別々の条件が書かれています。</p>
+<ul><li><strong>APP_ABI</strong>　NDK r17で <code>armeabi</code> が削除されました。名前が似た <code>armeabi-v7a</code> は別のABIです。64ビットのArm向けには <code>arm64-v8a</code> のライブラリを用意します。</li>
+<li><strong>APP_STL</strong>　r18でGNU STLとGCCが削除されました。古いGCC指定を調べ、Clangとlibc++を前提に、自前のコードと依存先を合わせて見直します。</li>
+<li><strong>APP_PLATFORM</strong>　古い値をそのまま残す前に、採用するNDKがサポートする下限とアプリのminSdkを照合します。GradleのexternalNativeBuildを使う場合、APIレベルはGradle側のminSdkから渡されます。</li></ul>
+<h2>2．Android.mkで「作るもの」と「受け取るもの」を分ける</h2>
+<pre><code>include $(CLEAR_VARS)
+LOCAL_MODULE := codec
+LOCAL_SRC_FILES := vendor/$(TARGET_ARCH_ABI)/libcodec.so
+include $(PREBUILT_SHARED_LIBRARY)</code></pre>
+<p>ここで重要なのは最後の行です。<code>PREBUILT_SHARED_LIBRARY</code> は既にビルドされたファイルを取り込みます。ABIを追加しても、この記述が新しいCPU向けのファイルを作ってくれるわけではありません。</p>
+<p>たとえば <code>vendor/armeabi-v7a/libcodec.so</code> しかなければ、64ビット版の入手先、ソースから再ビルドできるか、代替ライブラリがあるかを先に調べます。フォルダ名だけを変えても命令セットは変わりません。</p>
+<h2>3．build.gradle.ktsでビルドの入口を確かめる</h2>
+<p>既存のAndroid.mkはndk-buildから利用できます。次はモジュール直下に <code>jni/Android.mk</code> がある場合の接続例です。既存のandroidブロックへ組み込みます。</p>
+<pre><code>android {
+    externalNativeBuild {
+        ndkBuild {
+            path = file("jni/Android.mk")
+        }
+    }
+}</code></pre>
+<p>同じモジュールで <code>ndkVersion</code> を指定するなら、チームとCIで実際に導入するリビジョンをそろえます。ビルド方式の変更まで同時に行うと、エラーの原因がツールの変更なのか移植漏れなのか判別しにくくなります。</p>
+<h2>ビルド後はAPKの中身から確認する</h2>
+<p>APK Analyzerで生成したAPKを開き、対象ABIの <code>lib/</code> 配下に自作のJNIライブラリと <code>libcodec.so</code> の両方があるか確認します。App Bundleから分割している場合は、対象端末向けのABI分割APKも確認対象です。</p>
+<p>最後に対応端末で音声処理を実行します。起動時にライブラリを読み込まないアプリなら、ホーム画面が開いてもまだ移行の成否は分かりません。再生開始、停止、もう一度再生までを一組にすると、初期化と解放の両方をチェックできます。</p>
+<p>参考　<a href="https://developer.android.com/ndk/downloads/revision_history">NDK変更履歴</a> ／ <a href="https://developer.android.com/ndk/guides/application_mk">Application.mk</a> ／ <a href="https://developer.android.com/studio/projects/gradle-external-native-build">Gradleとネイティブビルドの連携</a></p>
+</article><footer><a href="https://andbrowser.com/development/knowhow/612/android-ndk-r7-release/">当時の記事を読む</a><a href="https://andbrowser.com/">トップへ戻る</a></footer></main></body></html>
