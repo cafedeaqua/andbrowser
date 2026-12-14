@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Android NDK r7時代のプロジェクトを移す前に読む、3つの設定ファイル | Bescottee</title>
 <meta name="description" content="古いAndroidアプリを引き継いで、jniフォルダにAndroid.mkを見つけたら、最初に探すのはビルド方法と手元で作り直せないライブラリです。C++のコードが全部残っているように見えても、外部の.soが一つ足りないだけで、対応できる端末が変わります。">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Android NDK r7時代のプロジェクトを移す前に読む、3つの設定ファイル", "dateCreated": "2026-12-14", "datePublished": "2026-12-14", "inLanguage": "ja"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Android NDK r7時代のプロジェクトを移す前に読む、3つの設定ファイル", "dateCreated": "2026-12-14", "datePublished": "2026-12-15", "inLanguage": "ja"}</script>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:0 5% 3em;max-width:940px;color:#203142;font:17px/1.95 system-ui,sans-serif;overflow-wrap:anywhere}
 header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid #cbdcd9;color:#526774;font-size:.88rem}
@@ -14,7 +14,7 @@ a{color:#00675e;text-underline-offset:3px}pre,.scroll{overflow:auto}pre{backgrou
 table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.55em;text-align:right;border-bottom:1px solid #cbdcd9}thead,tbody tr:nth-child(even){background:#edf7f4}caption{text-align:left;font-weight:bold}footer{border-top:1px solid #cbdcd9;border-bottom:0;margin-top:3em}
 </style></head>
 <body><header><a href="https://andbrowser.com/">Bescottee</a><span>Android開発ノート</span></header>
-<main><article><p class="by">Android NDK　·　作成日 <time datetime="2026-12-14">2026年12月14日</time></p>
+<main><article><p class="by">Android NDK　·　作成日 <time datetime="2026-12-14">2026年12月14日</time>　·　公開日 <time datetime="2026-12-15">2026年12月15日</time></p>
 <h1>Android NDK r7時代のプロジェクトを移す前に読む、3つの設定ファイル</h1><p class="lead">古いAndroidアプリを引き継いで、jniフォルダにAndroid.mkを見つけたら、最初に探すのはビルド方法と手元で作り直せないライブラリです。C++のコードが全部残っているように見えても、外部の.soが一つ足りないだけで、対応できる端末が変わります。</p>
 <h2>r7の「Android 4.0対応」を読み直す</h2>
 <p>2011年11月に紹介したNDK r7の目玉の一つは、Android 4.0（API 14）で追加されたOpenMAX ALなどのネイティブAPIでした。当時のリリース記事を読んでも、今あるアプリがその機能を本当に使っているかまでは分かりません。</p>
