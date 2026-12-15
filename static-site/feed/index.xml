@@ -14,13 +14,14 @@
 	<atom:link href="http://andbrowser.com/feed/" rel="self" type="application/rss+xml" />
 	<link>http://andbrowser.com</link>
 	<description>苦しいときは伸びてるとき、楽なときは伸びていないとき</description>
-	<lastBuildDate>Sun, 13 Dec 2026 10:25:00 +0900</lastBuildDate>
+	<lastBuildDate>Mon, 14 Dec 2026 00:02:48 +0900</lastBuildDate>
 	<generator>http://wordpress.org/?v=2.9.2</generator>
 	<language>en</language>
 	<sy:updatePeriod>hourly</sy:updatePeriod>
 	<sy:updateFrequency>1</sy:updateFrequency>
 	<xhtml:link rel="alternate" media="handheld" type="text/html" href="http://andbrowser.com/feed/" />
-		<item><title>閉じたActivityが残るのはなぜ？ Android StudioとLeakCanaryで追うメモリリーク</title><link>https://andbrowser.com/development/2026/12/13/android-memory-leak/</link><guid>https://andbrowser.com/development/2026/12/13/android-memory-leak/</guid><pubDate>Sun, 13 Dec 2026 10:25:00 +0900</pubDate><description>詳細画面を開いて戻る。何度か繰り返すとメモリ使用量が増える。こんなとき、グラフが元の高さまで下がるのを待つより、さっき閉じた詳細画面を誰が持っているのか調べる方が、修正箇所に早くたどり着けます。</description></item>
+		<item><title>Android NDK r7時代のプロジェクトを移す前に読む、3つの設定ファイル</title><link>https://andbrowser.com/development/2026/12/14/android-ndk-migration/</link><guid>https://andbrowser.com/development/2026/12/14/android-ndk-migration/</guid><pubDate>Mon, 14 Dec 2026 00:02:48 +0900</pubDate><description>古いAndroidアプリを引き継いで、jniフォルダにAndroid.mkを見つけたら、最初に探すのはビルド方法と手元で作り直せないライブラリです。C++のコードが全部残っているように見えても、外部の.soが一つ足りないだけで、対応できる端末が変わります。</description></item>
+<item><title>閉じたActivityが残るのはなぜ？ Android StudioとLeakCanaryで追うメモリリーク</title><link>https://andbrowser.com/development/2026/12/13/android-memory-leak/</link><guid>https://andbrowser.com/development/2026/12/13/android-memory-leak/</guid><pubDate>Sun, 13 Dec 2026 10:25:00 +0900</pubDate><description>詳細画面を開いて戻る。何度か繰り返すとメモリ使用量が増える。こんなとき、グラフが元の高さまで下がるのを待つより、さっき閉じた詳細画面を誰が持っているのか調べる方が、修正箇所に早くたどり着けます。</description></item>
 	<item>
 		<title>家族目線(HVC-C2W)SDKのAndroid版サンプルアプリ利用方法</title>
 		<link>http://andbrowser.com/development/3583/hvc-c2wsdk/</link>
