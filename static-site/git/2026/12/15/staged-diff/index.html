@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ファイルを元に戻したのに、git status に MM が残るのはなぜ？ | Bescottee</title>
+<meta name="description" content="ボタンの文言を Save から Apply に変えて git add。そのあとエディタで Save に戻しました。git diff HEAD は空です。このままコミットすると、どちらが記録されるでしょうか。">
+<link rel="canonical" href="https://andbrowser.com/git/2026/12/15/staged-diff/">
+<link rel="alternate" type="application/rss+xml" href="/feed/index.xml" title="Bescottee">
+<link rel="stylesheet" href="/assets/bescottee.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3990916905813395"
+     crossorigin="anonymous"></script>
+</head><body><header class="site"><a class="brand" href="/">Bescottee</a><nav><a href="/uncategorized/856/sitemap/">記事を探す</a><a href="/category/development/">Android開発</a><a href="/category/git/">Git</a><a href="/about/">運営者情報</a></nav></header><main class="">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ファイルを元に戻したのに、git status に MM が残るのはなぜ？", "dateCreated": "2026-12-15", "datePublished": "2026-12-15", "inLanguage": "ja"}</script><article><p class="by">Git　·　作成日 <time datetime="2026-12-15">2026年12月15日</time></p>
+<h1>ファイルを元に戻したのに、git status に MM が残るのはなぜ？</h1><p class="lead">ボタンの文言を Save から Apply に変えて git add。そのあとエディタで Save に戻しました。git diff HEAD は空です。このままコミットすると、どちらが記録されるでしょうか。</p>
+<p>ここで <code>git commit -m "ボタンの文言を変更"</code> を実行すると、記録されるのは <strong>Apply</strong> です。エディタで元に戻したのは作業ツリーのファイルだけです。次のコミット用に Git が用意した内容（インデックス）には、最後に <code>git add</code> したときの Apply が残っています。</p>
+<h2>同じファイルに M が2つ付くまで</h2>
+<p>1行だけの <code>label.txt</code> に Save と書いてコミット済みとします。Apply に書き換えて保存し、<code>git add label.txt</code> を実行します。続いてエディタで Save に戻し、もう一度保存します。ここで短い形式のステータスを見てみます。</p>
+<pre><code>$ git status --short
+MM label.txt</code></pre>
+<p>左の M は直前のコミット（HEAD）とインデックスの違い、右の M はインデックスと作業ツリーの違いです。2つの M がそれぞれどの変更を指すか、差分の末尾を見比べてみましょう。</p>
+<h2>同じ2行が逆向きに出てくる</h2>
+<p>まず、次のコミットに入る変更を確認します。</p>
+<pre><code>$ git diff --cached -- label.txt
+@@ -1 +1 @@
+-Save
++Apply</code></pre>
+<p>次に、ステージしたあとにエディタで加えた変更を確認します。</p>
+<pre><code>$ git diff -- label.txt
+@@ -1 +1 @@
+-Apply
++Save</code></pre>
+<p><code>git diff HEAD -- label.txt</code> が空になる理由もここにあります。このコマンドが比べる両端は、直前のコミットの Save と、手元の Save です。途中の Apply はこの比較には現れません。</p>
+<h2>今回は Save のままにしたい</h2>
+<p>このファイルでステージした変更をすべて取り消してよければ、次のように操作します。手元のファイルはそのままで、インデックスの内容が HEAD の Save に戻ります。</p>
+<pre><code>git restore --staged -- label.txt
+git status --short -- label.txt</code></pre>
+<p>この例では何も表示されなくなります。同じファイルに残したい変更もステージしていた場合は、先に <code>git diff --cached -- label.txt</code> で範囲を確認してください。ファイル単位でステージを解除すると、その変更もコミット対象から外れます。</p>
+<p>逆に Apply をコミットしたい場合は、すでにその内容がステージされています。ここで再度 <code>git add label.txt</code> を実行すると、今度は手元の Save が反映されて変更が消えます。コミット直前に <code>git diff --cached</code> で、追加行に意図した文言が出ているか確認しましょう。</p>
+</article><footer><a href="/git/2692/how-to-remove-already-git-add-commit-file-filder/">手元のファイルを残してGitの追跡だけを外す手順</a><a href="/">トップへ戻る</a></footer>
+</main><footer class="site"><a href="/">© Bescottee</a><nav><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/3604/privacy_policy/">プライバシーポリシー</a></nav></footer></body></html>
