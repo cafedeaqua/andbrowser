@@ -14,13 +14,14 @@
 	<atom:link href="http://andbrowser.com/feed/" rel="self" type="application/rss+xml" />
 	<link>http://andbrowser.com</link>
 	<description>苦しいときは伸びてるとき、楽なときは伸びていないとき</description>
-	<lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0900</lastBuildDate>
+	<lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0900</lastBuildDate>
 	<generator>http://wordpress.org/?v=2.9.2</generator>
 	<language>en</language>
 	<sy:updatePeriod>hourly</sy:updatePeriod>
 	<sy:updateFrequency>1</sy:updateFrequency>
 	<xhtml:link rel="alternate" media="handheld" type="text/html" href="http://andbrowser.com/feed/" />
-		<item><title>実機とエミュレーターを同時につなぐ。adbでインストール先を間違えない手順</title><link>https://andbrowser.com/development/2026/12/21/zukan-adb/</link><guid>https://andbrowser.com/development/2026/12/21/zukan-adb/</guid><pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate><description>エミュレーターでは新しい画面が開くのに、手の中のスマートフォンは前の表示のまま。こういうときは、まず「どの端末に、何を入れたか」を記録します。今回はAPI 29の実機とAPI 35の仮想端末を同じWindows PCから調べました。</description></item>
+		<item><title>adbの起動結果がtimeoutでも画面は開く？ Logcatで追った22秒の記録</title><link>https://andbrowser.com/development/2026/12/22/zukan-timeout/</link><guid>https://andbrowser.com/development/2026/12/22/zukan-timeout/</guid><pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate><description>API 35のエミュレーターで図鑑スキャンを起動すると、APKのインストールには成功したのに、起動結果は2回続けてtimeoutになりました。ところが、Androidのログには2回とも画面を表示した記録があります。自動チェックがどこで失敗したかを順に追います。</description></item>
+<item><title>実機とエミュレーターを同時につなぐ。adbでインストール先を間違えない手順</title><link>https://andbrowser.com/development/2026/12/21/zukan-adb/</link><guid>https://andbrowser.com/development/2026/12/21/zukan-adb/</guid><pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate><description>エミュレーターでは新しい画面が開くのに、手の中のスマートフォンは前の表示のまま。こういうときは、まず「どの端末に、何を入れたか」を記録します。今回はAPI 29の実機とAPI 35の仮想端末を同じWindows PCから調べました。</description></item>
 <item><title>au Marketが見つからないときに。再インストールの前に確認する3つのこと</title><link>https://andbrowser.com/au-kddi/2026/12/18/au-market/</link><guid>https://andbrowser.com/au-kddi/2026/12/18/au-market/</guid><pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate><description>機種変更のあと、以前は「auサービス」フォルダにあったau Marketが見つからない。そんなときは、まず更新したいアプリの名前を確認してください。目的のアプリによっては、au Marketを探さずに済みます。</description></item>
 <item><title>Androidのバージョン別シェアを読み直す。Jelly Beanが伸びた2013年の3か月</title><link>https://andbrowser.com/android-sdk/2026/12/17/android-share/</link><guid>https://andbrowser.com/android-sdk/2026/12/17/android-share/</guid><pubDate>Thu, 17 Dec 2026 08:05:05 +0900</pubDate><description>2013年1月から3月にかけて、Android 4.1と4.2を合わせたJelly Beanのシェアは10.2%から16.5%に伸びました。では、当時の開発者が「Android 4.2の機能を使える端末はどのくらいある？」と聞かれたら、何％と答えるべきだったでしょうか。</description></item>
 <item><title>SDK ManagerのXMLを探す前に。sdkmanagerで必要なパッケージをそろえる</title><link>https://andbrowser.com/android-sdk/2026/12/16/sdkmanager/</link><guid>https://andbrowser.com/android-sdk/2026/12/16/sdkmanager/</guid><pubDate>Wed, 16 Dec 2026 08:45:49 +0900</pubDate><description>「Android Studioではインストール済みなのに、コマンドラインでビルドするとSDKが見つからない」。この場合、パッケージを入れ直す前に、Android Studioとターミナルが同じSDKフォルダを見ているか確かめます。</description></item>
