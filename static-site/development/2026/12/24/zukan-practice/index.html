@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>実機で長いスクリーンショットを検査する。60枚の連番カードで見つける欠けと重複 | Bescottee</title>
+<meta name="description" content="縦長のPNGを開いて、先頭が0001、末尾が0060なら成功でしょうか。途中で0028が2回現れ、0029が抜けても、最初と最後の数字は変わりません。図鑑スキャンの練習画面を使い、保存した画像をどう判定するかを決めます。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "実機で長いスクリーンショットを検査する。60枚の連番カードで見つける欠けと重複", "dateCreated": "2026-12-17", "datePublished": "2026-12-24", "inLanguage": "ja"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 3em;max-width:940px;color:#203142;font:17px/1.95 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid #cbdcd9;color:#526774;font-size:.88rem}
+header a{font:bold 1.5rem system-ui;color:#163849;text-decoration:none}main{max-width:740px;margin:auto}
+h1,h2{line-height:1.5;text-wrap:pretty}h1{font-size:clamp(1.65rem,4vw,2.35rem);margin:10px 0 24px}h2{font-size:1.35rem;margin:2em 0 .8em;border-left:5px solid #08786b;padding-left:.65em}
+.by{margin:32px 0 0;color:#09695e;font-size:.92rem}.lead{background:#edf7f4;padding:1.2em;border-radius:8px}
+a{color:#00675e;text-underline-offset:3px}pre,.scroll{overflow:auto}pre{background:#142f40;color:#f6fbff;padding:1em;border-radius:8px;line-height:1.6}code{font-size:.92em}li{margin:.7em 0}ol,ul{padding-left:1.5em}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.55em;text-align:right;border-bottom:1px solid #cbdcd9}thead,tbody tr:nth-child(even){background:#edf7f4}caption{text-align:left;font-weight:bold}footer{border-top:1px solid #cbdcd9;border-bottom:0;margin-top:3em}
+</style><link rel="canonical" href="https://andbrowser.com/development/2026/12/24/zukan-practice/"></head>
+<body><header><a href="https://andbrowser.com/">Bescottee</a><span>Android開発ノート</span></header>
+
+<main><article>
+<p class="by">Android Studioを使わないAndroid開発　第6回　·　公開日 <time datetime="2026-12-24">2026年12月24日</time></p>
+<h1>実機で長いスクリーンショットを検査する。60枚の連番カードで見つける欠けと重複</h1><p class="lead">縦長のPNGを開いて、先頭が0001、末尾が0060なら成功でしょうか。途中で0028が2回現れ、0029が抜けても、最初と最後の数字は変わりません。図鑑スキャンの練習画面を使い、保存した画像をどう判定するかを決めます。</p>
+<h2>正解が分かる画面を作る</h2>
+<p>実際の図鑑は端末によって表示内容が違います。そこでMainActivity.ktのPracticeでは、Composeで4列のグリッドに60枚のカードを並べています。数字の付け方だけを抜き出すと、次のようになります。</p>
+<pre><code>LazyVerticalGrid(columns = GridCells.Fixed(4)) {
+    items(60) { index -&gt;
+        Text(String.format(java.util.Locale.ROOT, "%04d", index + 1))
+    }
+}</code></pre>
+<p>上は番号を確認するための簡略例です。本体には色分けや余白もあります。4桁にそろえるのは、撮影開始時に先頭の0001を確認する処理を練習画面でも通すためです。実装では番号を読み取れないときに撮影を続けることもあるので、開始できたことだけでは先頭の保証になりません。</p>
+<h2>手動で1枚保存する</h2>
+<p>以下は検証用端末で行う手順です。今回のエミュレーターではシステムの応答停止があり、実機では既存アプリを更新していないため、両端末での保存結果はまだ比較していません。</p>
+<p>1．初回は「他のアプリの上に表示を許可」から対象アプリを確認して許可します。練習用の図鑑を開き、0001〜0004が先頭にある状態に戻します。撮影中は端末を縦向きに保ちます。</p>
+<p>2．「開始」を押し、画面共有の対象を確認します。アプリ単位で選べる場合は連番カードを表示したタスクを選びます。画面全体が共有される端末では、通知や個人情報が写らない検証環境を用意します。</p>
+<p>3．案内が出たら少しずつ上にスワイプし、画像の高さが伸びるか見ます。位置を見失ったら、少し前のカードまで戻します。150秒は目安で、180秒になると取得済みの範囲が自動保存されます。</p>
+<p>4．0057〜0060まで見えたら「終了」を押します。「×」は保存せずに閉じる操作です。保存後にファイル名とサイズを控えます。今回は「閉じる」で戻り、アップロードやフォーム送信は行いません。</p>
+<h2>保存したPNGをPCに取り出す</h2>
+<pre><code>$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+&amp; $adb devices -l
+$id = Read-Host '検証した端末のID'
+&amp; $adb -s $id shell ls -lt /sdcard/Pictures/Zukan/
+$name = Read-Host '保存画面に出たPNGのファイル名'
+&amp; $adb -s $id pull "/sdcard/Pictures/Zukan/$name" .</code></pre>
+<p>前回の画像を開かないよう、一覧の一番上という理由だけで選ばず、控えた名前と照合します。端末ごとにPCの保存フォルダーを分けておくと、比較する際に同名の画像を上書きせずに済みます。</p>
+<h2>15行を検査して、最初のずれを記録する</h2>
+<p>左端は0001、0005、0009と4ずつ増えます。8行目なら0029〜0032、15行目なら0057〜0060です。各行の右端から次の左端へ移るときに番号が1増えるかを確認します。続いて拡大し、カードの枠や文字の途中に横線や段差がないかを見ます。</p>
+<p>番号が抜けたら直前の番号とスワイプの速さを、番号が正しく絵だけが切れたら継ぎ目の位置を記録します。次の試行では端末とAPKを固定し、スワイプ幅だけを小さくします。60枚すべてが一度ずつ現れ、カードの途中に不自然な継ぎ目がなく、保存したPNGを開けたところで合格です。</p>
+<p>参考　<a href="https://developer.android.com/media/grow/media-projection?hl=ja">Androidの画面共有とMediaProjection</a></p>
+<nav aria-label="連載の前の記事"><h2>前回の記事</h2><a href="/development/2026/12/23/zukan-image-cut/">縦長PNGの継ぎ目をどうテストする？ 120行だけを足すKotlinの単体テスト</a></nav>
+</article><footer><a href="https://andbrowser.com/android-sdk/2026/12/16/sdkmanager/">SDKの確認方法</a><a href="https://andbrowser.com/">トップへ戻る</a></footer></main></body></html>

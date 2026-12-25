@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Android EmulatorをPowerShellから起動する。API 35の仮想端末にAPKを入れるまで | Bescottee</title>
+<meta name="description" content="APKは作れたのに、emulator -list-avds を実行しても端末名が出ない。図鑑スキャンのセットアップ手順をたどると、その理由が分かります。ビルドに使うSDK、仮想端末に載せるOS、端末の設定は、それぞれ別に用意します。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Android EmulatorをPowerShellから起動する。API 35の仮想端末にAPKを入れるまで", "dateCreated": "2026-12-17", "datePublished": "2026-12-20", "inLanguage": "ja"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 3em;max-width:940px;color:#203142;font:17px/1.95 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid #cbdcd9;color:#526774;font-size:.88rem}
+header a{font:bold 1.5rem system-ui;color:#163849;text-decoration:none}main{max-width:740px;margin:auto}
+h1,h2{line-height:1.5;text-wrap:pretty}h1{font-size:clamp(1.65rem,4vw,2.35rem);margin:10px 0 24px}h2{font-size:1.35rem;margin:2em 0 .8em;border-left:5px solid #08786b;padding-left:.65em}
+.by{margin:32px 0 0;color:#09695e;font-size:.92rem}.lead{background:#edf7f4;padding:1.2em;border-radius:8px}
+a{color:#00675e;text-underline-offset:3px}pre,.scroll{overflow:auto}pre{background:#142f40;color:#f6fbff;padding:1em;border-radius:8px;line-height:1.6}code{font-size:.92em}li{margin:.7em 0}ol,ul{padding-left:1.5em}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.55em;text-align:right;border-bottom:1px solid #cbdcd9}thead,tbody tr:nth-child(even){background:#edf7f4}caption{text-align:left;font-weight:bold}footer{border-top:1px solid #cbdcd9;border-bottom:0;margin-top:3em}
+</style><link rel="canonical" href="https://andbrowser.com/development/2026/12/20/zukan-emulator/"></head>
+<body><header><a href="https://andbrowser.com/">Bescottee</a><span>Android開発ノート</span></header>
+
+<main><article>
+<p class="by">Android Studioを使わないAndroid開発　第2回　·　公開日 <time datetime="2026-12-20">2026年12月20日</time></p>
+<h1>Android EmulatorをPowerShellから起動する。API 35の仮想端末にAPKを入れるまで</h1><p class="lead">APKは作れたのに、emulator -list-avds を実行しても端末名が出ない。図鑑スキャンのセットアップ手順をたどると、その理由が分かります。ビルドに使うSDK、仮想端末に載せるOS、端末の設定は、それぞれ別に用意します。</p>
+<h2>すでにある仮想端末を探す</h2>
+<p>Windows 11のx64環境で、Android SDKをユーザーフォルダーに置いた例です。PowerShellでパスを変数に入れておけば、PATHが通っていなくても同じSDKのツールを呼び出せます。</p>
+<pre><code>$sdk = "$env:LOCALAPPDATA\Android\Sdk"
+$bin = "$sdk\cmdline-tools\19.0\bin"
+$emu = "$sdk\emulator\emulator.exe"
+$adb = "$sdk\platform-tools\adb.exe"
+Test-Path $emu</code></pre>
+<p>Trueなら次の2行を実行します。手元では前者にZukan_API_35が表示され、後者でWindowsのWHPXが利用可能と確認できました。既存の端末がある場合は作成手順を飛ばせます。</p>
+<pre><code>&amp; $emu -list-avds
+&amp; $emu -accel-check</code></pre>
+<h2>一覧が空なら、OSイメージとAVDを用意する</h2>
+<p>図鑑スキャンのdev.ps1 setupはAPKの作成に必要なツールを入れます。エミュレーター本体とシステムイメージは追加で用意します。今回は外部サービスに接続せず、アプリ内の連番カードを使うため、手元のAVDと同じdefaultのx86_64イメージを選びます。</p>
+<pre><code>$image = 'system-images;android-35;default;x86_64'
+&amp; "$bin\sdkmanager.bat" "--sdk_root=$sdk" --list |
+  Select-String -SimpleMatch $image
+&amp; "$bin\sdkmanager.bat" "--sdk_root=$sdk" 'emulator' $image
+&amp; "$bin\avdmanager.bat" create avd -n Zukan_API_35 -k $image
+&amp; $emu -list-avds</code></pre>
+<p>一覧に該当するイメージがあることを確かめ、ライセンスに同意する場合にインストールします。カスタムハードウェアを作るか聞かれたら、標準設定で始める場合はnoを選びます。端末名だけでは解像度は決まりません。今回の既存AVDの設定は1080×2340です。</p>
+<h2>adbに見える時点と、アプリが起動できる時点</h2>
+<pre><code>Start-Process -FilePath $emu -ArgumentList '-avd','Zukan_API_35'
+&amp; $adb devices -l
+$serial = 'emulator-5554'
+&amp; $adb -s $serial shell getprop sys.boot_completed
+&amp; $adb -s $serial shell getprop ro.build.version.sdk
+&amp; $adb -s $serial shell wm size</code></pre>
+<p>番号は例です。必ず一覧に出た番号へ置き換えます。起動直後にこちらでもofflineと表示されました。この間にAPKを作り直しても接続状態は変わりません。deviceになったら、起動完了の値が1になるまで待ち、APIレベルが35か確認します。</p>
+<h2>どの段階まで進んだかを残す</h2>
+<pre><code>$apk = '.\app\build\outputs\apk\debug\app-debug.apk'
+&amp; $adb -s $serial install -r $apk
+&amp; $adb -s $serial shell am start -S -W -n com.cafedeaqua.zukan/.MainActivity</code></pre>
+<p>図鑑スキャンのルートから実行します。手元の別アプリで試す場合はパッケージ名と起動先を置き換えます。-r は既存アプリの更新、-S は対象を停止してからの起動なので、作業中の端末を選んでいないか確認します。</p>
+<p>今回の確認では、既存のデバッグAPKに対してインストールはSuccessでしたが、起動はStatus: timeoutでした。起動コマンドの成功とインストールの成功は分けて記録します。第4回では、タイムアウトの後に画面が表示されたことをログから読み取ります。</p>
+<p>画面が開いたら「練習用の図鑑で試す」を選びます。最初の行に0001〜0004が並ぶかを見てください。ここで表示できなければ、長い画像の結合を調べる前に、起動先と端末を確認できます。</p>
+<p>参考　<a href="https://developer.android.com/studio/run/emulator-commandline?hl=ja">Android Emulatorの起動オプション</a></p>
+<p>参考　<a href="https://developer.android.com/tools/avdmanager?hl=ja">仮想端末の作成と一覧表示</a></p>
+<nav aria-label="連載の前の記事"><h2>前回の記事</h2><a href="/development/2026/12/19/zukan-build/">Windows 11でAndroid Studioを使わずにAPKを作る。JDK 21とJVM 17の役割</a></nav>
+</article><footer><a href="https://andbrowser.com/android-sdk/2026/12/16/sdkmanager/">SDKの確認方法</a><a href="https://andbrowser.com/">トップへ戻る</a></footer></main></body></html>

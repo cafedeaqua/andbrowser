@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>縦長PNGの継ぎ目をどうテストする？ 120行だけを足すKotlinの単体テスト | Bescottee</title>
+<meta name="description" content="図鑑を少しずつスクロールして画像をつなぐと、同じカードが2回現れることがあります。保存したPNGを見ても、移動量を間違えたのか、正しい移動量から余分な行を切り出したのかは分かりません。図鑑スキャンではこの2つを別々のテストで調べます。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "縦長PNGの継ぎ目をどうテストする？ 120行だけを足すKotlinの単体テスト", "dateCreated": "2026-12-17", "datePublished": "2026-12-23", "inLanguage": "ja"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 3em;max-width:940px;color:#203142;font:17px/1.95 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid #cbdcd9;color:#526774;font-size:.88rem}
+header a{font:bold 1.5rem system-ui;color:#163849;text-decoration:none}main{max-width:740px;margin:auto}
+h1,h2{line-height:1.5;text-wrap:pretty}h1{font-size:clamp(1.65rem,4vw,2.35rem);margin:10px 0 24px}h2{font-size:1.35rem;margin:2em 0 .8em;border-left:5px solid #08786b;padding-left:.65em}
+.by{margin:32px 0 0;color:#09695e;font-size:.92rem}.lead{background:#edf7f4;padding:1.2em;border-radius:8px}
+a{color:#00675e;text-underline-offset:3px}pre,.scroll{overflow:auto}pre{background:#142f40;color:#f6fbff;padding:1em;border-radius:8px;line-height:1.6}code{font-size:.92em}li{margin:.7em 0}ol,ul{padding-left:1.5em}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.55em;text-align:right;border-bottom:1px solid #cbdcd9}thead,tbody tr:nth-child(even){background:#edf7f4}caption{text-align:left;font-weight:bold}footer{border-top:1px solid #cbdcd9;border-bottom:0;margin-top:3em}
+</style><link rel="canonical" href="https://andbrowser.com/development/2026/12/23/zukan-image-cut/"></head>
+<body><header><a href="https://andbrowser.com/">Bescottee</a><span>Android開発ノート</span></header>
+
+<main><article>
+<p class="by">Android Studioを使わないAndroid開発　第5回　·　公開日 <time datetime="2026-12-23">2026年12月23日</time></p>
+<h1>縦長PNGの継ぎ目をどうテストする？ 120行だけを足すKotlinの単体テスト</h1><p class="lead">図鑑を少しずつスクロールして画像をつなぐと、同じカードが2回現れることがあります。保存したPNGを見ても、移動量を間違えたのか、正しい移動量から余分な行を切り出したのかは分かりません。図鑑スキャンではこの2つを別々のテストで調べます。</p>
+<h2>150行の窓を76行ずらしてみる</h2>
+<p>EntriesTestでは、幅48、高さ400の疑似データを乱数の種を47に固定して用意します。毎回同じ模様を使えるので、実際の画像を保存しておく必要がありません。ここから高さ150行の窓を2つ切り出します。</p>
+<pre><code>最初の窓    10 ～ 159
+次の窓      86 ～ 235
+共通部分    86 ～ 159  （74行）
+新しい部分 160 ～ 235  （76行）</code></pre>
+<p>照合処理に期待する答えは76です。共通部分の74を返す実装だと、1回の差はわずか2行でも、画像をつなぐたびに不足します。同じ窓なら0を期待します。ところが開始行を10から140まで飛ばしたケースでは、テストはnullを期待します。</p>
+<p>ここで0とnullを区別する意味があります。0は同じ位置と判断できた状態、nullは移動量を採用できない状態です。テストでは元の10を基準にして54の窓を渡し直し、44を返すところまで確認します。大きく動かしすぎたときに、少し戻して再開する操作に対応します。</p>
+<h2>どこで画像を切るかを数字で確かめる</h2>
+<p>次はFrameWriter.ktの切り出し処理です。ImageCutTestでは、比較する帯の上に21行あり、帯の高さは1,134行という条件を使います。次の2関数は、今回調べた作業中の実装から取り出したものです。</p>
+<pre><code>internal fun imageCut(prefix: Int, rows: Int) =
+    prefix + rows * 3 / 5
+
+internal fun newRows(cut: Int, delta: Int, first: Boolean) =
+    (if (first) 0 else cut - delta) until cut</code></pre>
+<p>Kotlinの整数演算では1,134×3÷5は680です。21を足すと境界は701。初回は0〜700の701行、次に120行進んだら581〜700の120行を使います。範囲の番号が重なるのは、スクロール後の別フレームを読んでいるためです。</p>
+<h2>末尾を含めてしまう不具合を防ぐ</h2>
+<pre><code>@Test fun addsOnlyTheNewRows() {
+    val cut = imageCut(21, 1134)
+    val added = newRows(cut, 120, first = false)
+    assertEquals(701, cut)
+    assertEquals(581, added.first)
+    assertEquals(700, added.last)
+    assertEquals(120, added.count())
+}</code></pre>
+<p>これはJUnit 4用に書き直した確認例です。テストソースを同じパッケージに置き、org.junit.Testとorg.junit.Assert.assertEqualsをインポートします。untilを両端を含む範囲に変えると、701行目も入って121行になります。開始位置だけを見るテストではこの差を検出できません。</p>
+<p>図鑑スキャンの既存テストでは最大移動量の680行でも先頭が21に収まることを確認します。該当するクラスだけを実行するには、次のように指定します。</p>
+<pre><code>.\gradlew.bat :app:testDebugUnitTest --tests '*EntriesTest' --tests '*ImageCutTest'</code></pre>
+<p>今回の全件実行では、EntriesTestの8件とImageCutTestの3件がすべて通りました。この2組で確かめられるのは人工データの照合と範囲の計算です。実際のカードの読み込みや画面の固定部分が写り込む問題は、端末から保存した画像でも別に確認します。</p>
+<p>参考　<a href="https://developer.android.com/training/testing/local-tests?hl=ja">Androidのローカル単体テスト</a></p>
+<nav aria-label="連載の前の記事"><h2>前回の記事</h2><a href="/development/2026/12/22/zukan-timeout/">adbの起動結果がtimeoutでも画面は開く？ Logcatで追った22秒の記録</a></nav>
+</article><footer><a href="https://andbrowser.com/android-sdk/2026/12/16/sdkmanager/">SDKの確認方法</a><a href="https://andbrowser.com/">トップへ戻る</a></footer></main></body></html>

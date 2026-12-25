@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Windows 11でAndroid Studioを使わずにAPKを作る。JDK 21とJVM 17の役割 | Bescottee</title>
+<meta name="description" content="「図鑑スキャン」は、スクロールしながら集めた画面を縦長のPNGにまとめるアプリです。最初の目標は、端末をつながずにデバッグ用APKを作り、画像をつなぐ処理のテストを実行することです。Windows 11のPowerShellで進めます。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Windows 11でAndroid Studioを使わずにAPKを作る。JDK 21とJVM 17の役割", "dateCreated": "2026-12-17", "datePublished": "2026-12-19", "inLanguage": "ja"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 3em;max-width:940px;color:#203142;font:17px/1.95 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid #cbdcd9;color:#526774;font-size:.88rem}
+header a{font:bold 1.5rem system-ui;color:#163849;text-decoration:none}main{max-width:740px;margin:auto}
+h1,h2{line-height:1.5;text-wrap:pretty}h1{font-size:clamp(1.65rem,4vw,2.35rem);margin:10px 0 24px}h2{font-size:1.35rem;margin:2em 0 .8em;border-left:5px solid #08786b;padding-left:.65em}
+.by{margin:32px 0 0;color:#09695e;font-size:.92rem}.lead{background:#edf7f4;padding:1.2em;border-radius:8px}
+a{color:#00675e;text-underline-offset:3px}pre,.scroll{overflow:auto}pre{background:#142f40;color:#f6fbff;padding:1em;border-radius:8px;line-height:1.6}code{font-size:.92em}li{margin:.7em 0}ol,ul{padding-left:1.5em}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.55em;text-align:right;border-bottom:1px solid #cbdcd9}thead,tbody tr:nth-child(even){background:#edf7f4}caption{text-align:left;font-weight:bold}footer{border-top:1px solid #cbdcd9;border-bottom:0;margin-top:3em}
+</style><link rel="canonical" href="https://andbrowser.com/development/2026/12/19/zukan-build/"></head>
+<body><header><a href="https://andbrowser.com/">Bescottee</a><span>Android開発ノート</span></header>
+
+<main><article>
+<p class="by">Android Studioを使わないAndroid開発　第1回　·　公開日 <time datetime="2026-12-19">2026年12月19日</time></p>
+<h1>Windows 11でAndroid Studioを使わずにAPKを作る。JDK 21とJVM 17の役割</h1><p class="lead">「図鑑スキャン」は、スクロールしながら集めた画面を縦長のPNGにまとめるアプリです。最初の目標は、端末をつながずにデバッグ用APKを作り、画像をつなぐ処理のテストを実行することです。Windows 11のPowerShellで進めます。</p>
+<h2>まずプロジェクトの中身を確認する</h2>
+<p>手元にGradle Wrapperを含むAndroidプロジェクトがあるところから始めます。この連載ではKotlinとComposeで書いた図鑑スキャンを例にします。読者のプロジェクトでモジュール名がmobileなら、以下の :app を :mobile に読み替えてください。dev.ps1 は図鑑スキャン専用なので、共通のコマンドも併記します。</p>
+<pre><code>Get-Item .\gradlew.bat, .\gradle\wrapper\gradle-wrapper.jar
+Get-Content .\gradle\wrapper\gradle-wrapper.properties
+Get-Content .\app\build.gradle.kts |
+  Select-String 'compileSdk|minSdk|targetSdk|VERSION_17|JVM_17'</code></pre>
+<p>このアプリではWrapperがGradle 8.11.1を取得し、Android Gradle Plugin 8.9.2とKotlin 2.1.20でビルドします。compileSdkとtargetSdkは35、minSdkは24です。API 29のスマートフォンで試すときも、PCでコンパイルに使うのはAPI 35のandroid.jarです。</p>
+<h2>JDKの場所とSDKの場所を分ける</h2>
+<p>Amazon Corretto 21を導入し、JAVA_HOMEにJDKのルートを指定します。binまで含めると、Wrapperがその下にもう一度binを探します。既にユーザー環境変数に登録した値を今のPowerShellに取り込むには、次のようにします。</p>
+<pre><code>$env:JAVA_HOME = [Environment]::GetEnvironmentVariable('JAVA_HOME','User')
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+&amp; "$env:JAVA_HOME\bin\java.exe" -version
+.\gradlew.bat --version</code></pre>
+<p>Gradleを動かすJDKは21です。一方、アプリのJavaとKotlinのコンパイル結果はJVM 17にそろえています。ここで確認する数字には別々の役割があります。JavaとKotlinの出力先バージョンが違うというエラーが出たら、まずcompileOptionsとKotlinのjvmTargetを見比べます。</p>
+<h2>ビルド用に入れるパッケージは3つ</h2>
+<p>この構成ではAndroid SDK Command-line Tools 19.0のbinが次の位置に来るように展開しました。手元で使う版に合わせてパスを調整します。ライセンスは表示内容を確認し、同意できる場合に進めます。</p>
+<pre><code>$sdk = $env:ANDROID_HOME
+$manager = "$sdk\cmdline-tools\19.0\bin\sdkmanager.bat"
+&amp; $manager "--sdk_root=$sdk" 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
+Test-Path "$sdk\platform-tools\adb.exe"
+Test-Path "$sdk\platforms\android-35\android.jar"
+Test-Path "$sdk\build-tools\35.0.0\aapt2.exe"</code></pre>
+<p>図鑑スキャンのdev.ps1 setupも、この3ファイルを検査します。SDKが見つからない場合は、プロジェクト直下のlocal.propertiesに古いPCのsdk.dirが残っていないかも確認してください。マシン固有のパスはGitに入れません。</p>
+<h2>APKとテスト結果を別々に確認する</h2>
+<pre><code>.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
+Get-Item .\app\build\outputs\apk\debug\app-debug.apk
+Start-Process .\app\build\reports\tests\testDebugUnitTest\index.html</code></pre>
+<p>初回は依存ライブラリの取得にネット接続が必要です。失敗したら同じコマンドの末尾に --stacktrace を付け、最初に失敗したタスクを確認します。APKだけが残っていても、前回の生成物の可能性があります。今回の終了結果とテストレポートを一緒に見ます。</p>
+<p>今回のPCには依存関係がそろっていたので、上のGradleコマンドに --offline --rerun-tasks を加えて再実行しました。43タスクが実行され、9クラス65件のテストが成功しました。失敗、エラー、スキップはいずれも0件です。並行して行った仮想端末の起動確認には、再ビルド前のAPKを使用しました。</p>
+<p>この段階で確認できるのは、アプリを組み立てられることと、PC上で動くテストの結果です。画面共有の許可やPNGの保存先は端末で確認します。次はAPI 35の仮想端末へのインストールを試します。</p>
+<p>参考　<a href="https://developer.android.com/build/building-cmdline?hl=ja">Android公式のコマンドラインビルド手順</a></p>
+</article><footer><a href="https://andbrowser.com/android-sdk/2026/12/16/sdkmanager/">SDKの確認方法</a><a href="https://andbrowser.com/">トップへ戻る</a></footer></main></body></html>
