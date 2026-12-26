@@ -14,13 +14,14 @@
 	<atom:link href="http://andbrowser.com/feed/" rel="self" type="application/rss+xml" />
 	<link>http://andbrowser.com</link>
 	<description>苦しいときは伸びてるとき、楽なときは伸びていないとき</description>
-	<lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
+	<lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0900</lastBuildDate>
 	<generator>http://wordpress.org/?v=2.9.2</generator>
 	<language>en</language>
 	<sy:updatePeriod>hourly</sy:updatePeriod>
 	<sy:updateFrequency>1</sy:updateFrequency>
 	<xhtml:link rel="alternate" media="handheld" type="text/html" href="http://andbrowser.com/feed/" />
-		<item><title>実機で長いスクリーンショットを検査する。60枚の連番カードで見つける欠けと重複</title><link>https://andbrowser.com/development/2026/12/24/zukan-practice/</link><guid>https://andbrowser.com/development/2026/12/24/zukan-practice/</guid><pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate><description>縦長のPNGを開いて、先頭が0001、末尾が0060なら成功でしょうか。途中で0028が2回現れ、0029が抜けても、最初と最後の数字は変わりません。図鑑スキャンの練習画面を使い、保存した画像をどう判定するかを決めます。</description></item>
+		<item><title>長いスクリーンショットを巨大なBitmapにしない。行単位でPNGへ保存する設計</title><link>https://andbrowser.com/development/2026/12/26/zukan-long-png-memory/</link><guid>https://andbrowser.com/development/2026/12/26/zukan-long-png-memory/</guid><pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate><description>図鑑をスクロールしながら撮ると、最後の画像は画面の何十枚分にもなります。幅900、高さ30,000ピクセルを4バイトの画素で持つだけで108,000,000バイト、約103MiBです。これは計算例であり、図鑑スキャンで測ったピークメモリではありません。結合用の画像に加えて撮影フレームも持てば、さらにメモリが必要になります。</description></item>
+<item><title>実機で長いスクリーンショットを検査する。60枚の連番カードで見つける欠けと重複</title><link>https://andbrowser.com/development/2026/12/24/zukan-practice/</link><guid>https://andbrowser.com/development/2026/12/24/zukan-practice/</guid><pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate><description>縦長のPNGを開いて、先頭が0001、末尾が0060なら成功でしょうか。途中で0028が2回現れ、0029が抜けても、最初と最後の数字は変わりません。図鑑スキャンの練習画面を使い、保存した画像をどう判定するかを決めます。</description></item>
 <item><title>縦長PNGの継ぎ目をどうテストする？ 120行だけを足すKotlinの単体テスト</title><link>https://andbrowser.com/development/2026/12/23/zukan-image-cut/</link><guid>https://andbrowser.com/development/2026/12/23/zukan-image-cut/</guid><pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate><description>図鑑を少しずつスクロールして画像をつなぐと、同じカードが2回現れることがあります。保存したPNGを見ても、移動量を間違えたのか、正しい移動量から余分な行を切り出したのかは分かりません。図鑑スキャンではこの2つを別々のテストで調べます。</description></item>
 <item><title>Android EmulatorをPowerShellから起動する。API 35の仮想端末にAPKを入れるまで</title><link>https://andbrowser.com/development/2026/12/20/zukan-emulator/</link><guid>https://andbrowser.com/development/2026/12/20/zukan-emulator/</guid><pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate><description>APKは作れたのに、emulator -list-avds を実行しても端末名が出ない。図鑑スキャンのセットアップ手順をたどると、その理由が分かります。ビルドに使うSDK、仮想端末に載せるOS、端末の設定は、それぞれ別に用意します。</description></item>
 <item><title>Windows 11でAndroid Studioを使わずにAPKを作る。JDK 21とJVM 17の役割</title><link>https://andbrowser.com/development/2026/12/19/zukan-build/</link><guid>https://andbrowser.com/development/2026/12/19/zukan-build/</guid><pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate><description>「図鑑スキャン」は、スクロールしながら集めた画面を縦長のPNGにまとめるアプリです。最初の目標は、端末をつながずにデバッグ用APKを作り、画像をつなぐ処理のテストを実行することです。Windows 11のPowerShellで進めます。</description></item>
